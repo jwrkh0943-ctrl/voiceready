@@ -17,7 +17,7 @@
 <h1>VoiceReady engine tests</h1>
 <div class="sum" id="sum">running…</div>
 <pre id="out"></pre>
-<script src="assets/js/engine.js?v=11"></script>
+<script src="assets/js/engine.js?v=12"></script>
 <script>
 (function(){
   var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
@@ -75,6 +75,14 @@
     var c14 = VR.correct('Rounding to 4K and 5G.', {}).text;
     has('4K protected', c14, '4K');
     has('5G protected', c14, '5G');
+
+    var c18 = VR.correct('We use Flash v2.5 now.', {}).text;
+    has('version number', c18, 'version two point five');
+    ok('no orphan digit', c18.indexOf('v2.five') === -1, c18);
+    var c19 = VR.correct('Check it BEFORE you generate.', {}).text;
+    has('caps lowercased mid-sentence', c19, 'before you generate');
+    var paused = VR.addPauses('First line here. But the second line turns.\n\nNew paragraph.', { model: 'v4' });
+    has('default medium pause', paused, '[pause]');
 
     var c15 = VR.correct('Shoot in 4K, deliver in 4K.', {}).text;
     ok('repeated protected token', (c15.match(/4K/g) || []).length === 2, c15);
