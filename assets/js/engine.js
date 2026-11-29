@@ -562,6 +562,13 @@
       out = out.replace(re, function (m, pre) { note(k, ABBREV[k]); return pre + ABBREV[k]; });
     });
 
+    /* version numbers: "v2.5" -> "version two point five" */
+    out = out.replace(/\bv(\d+(?:\.\d+)?)\b/gi, function (m, n) {
+      var say = 'version ' + spokenNumber(n, { years: false });
+      note(m, say);
+      return say;
+    });
+
     /* currency with a spelled multiplier: "$6 million" */
     out = out.replace(/\$\s?([\d,]*\.?\d+)\s?(thousand|million|billion)\b(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/gi, function (m, n, mult, per, offset, whole) {
       var v = num(n);
@@ -637,7 +644,9 @@
     out = out.replace(/\b\d{1,3}(?:,\d{3})+\b/g, function (m) {
       var s = intWords(num(m)); note(m, s); return s;
     });
-    out = out.replace(/\b\d+\b/g, function (m) {
+    out = out.replace(/\b\d+\b/g, function (m, offset, whole) {
+      var prev = whole.charAt(offset - 1);
+      if (prev === '.' || prev === '/' || prev === ':' || prev === '#') return m;
       if (m.length > 1 && /^0/.test(m)) return m;
       var s = intWords(+m); note(m, s); return s;
     });
@@ -658,9 +667,11 @@
       if (SPACED_ACRONYMS[m]) { note(m, SPACED_ACRONYMS[m]); return SPACED_ACRONYMS[m]; }
       return m;
     });
-    out = out.replace(/\b[A-Z]{3,}\b/g, function (m) {
+    out = out.replace(/\b[A-Z]{3,}\b/g, function (m, offset, whole) {
       if (SPACED_ACRONYMS[m] || SAFE_ACRONYMS[m]) return m;
-      var s = titleCase(m); note(m, s); return s;
+      var midSentence = /[a-z0-9,;:]\s+$/.test(whole.slice(0, offset));
+      var s = midSentence ? m.toLowerCase() : titleCase(m);
+      note(m, s); return s;
     });
 
     /* restore protected tokens */
@@ -698,7 +709,7 @@
     opts = opts || {};
     var model = MODELS[opts.model] || MODELS.v4;
     var style = opts.style && opts.style !== 'auto' ? opts.style : (model.pause === 'audio' ? 'audio' : 'break');
-    var density = opts.density || 'light';
+    var density = opts.density || 'medium';
     if (style === 'none') return clean(text);
 
     var paras = paragraphs(text);
