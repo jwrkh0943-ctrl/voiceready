@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSML Break Tag Generator for ElevenLabs &amp; TTS (free, 2026)</title>
+<meta name="description" content="Paste a script and get SSML break tags or audio-tag pauses inserted automatically — per sentence, per paragraph, before turn words, or every N words. Copy or download the result. Free, runs in your browser.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/ssml-break-generator.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SSML break tag generator for text to speech">
+<meta property="og:description" content="Insert break tags or audio-tag pauses into a script automatically. Copy, download, paste into your voice tool.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/ssml-break-generator.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/ssml-break-generator.html#tool",
+      "name": "SSML Break Tag Generator",
+      "url": "https://jwrkh0943-ctrl.github.io/voiceready/ssml-break-generator.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (browser)",
+      "description": "Inserts SSML break tags or audio-tag pauses into a voiceover script at sentence boundaries, paragraph breaks, turn words, or every N words.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/ssml-break-generator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ElevenLabs support SSML break tags?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On Multilingual v2, Flash v2 and Flash v2.5 the break tag with a time in seconds works, up to three seconds. Eleven v3 and Eleven v4 do not support SSML at all and use audio tags such as [pause], [short pause] and [long pause] instead." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the correct break tag syntax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A self-closing tag with the time in seconds, for example a break of 0.5s or 1.5s. Milliseconds are not the documented unit, and the practical maximum is three seconds." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does adding breaks make the voice sound worse?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Too many breaks in one generation destabilise the delivery: ElevenLabs documents faster speech and added noise with excessive tags. Two or three pauses per minute, placed at turns and paragraph breaks, is the safe range." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do break tags work in other TTS services?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break tags are standard SSML (W3C). Amazon Polly, Google Cloud TTS, Azure and most SSML engines accept the same element, though the maximum duration and the exact attribute differ, so check the vendor's limit before pasting a 3-second break." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#gen">Skip to the generator</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a><a href="tts-sound-human.html">Sound human</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Tool · free · no sign-up</span>
+      <h1>SSML break tag generator</h1>
+      <p class="lede">Paste a script, choose where the pauses go, and get the exact markup your model accepts. Break tags for v2-family models, audio tags for Eleven v3 and v4 — with the character cost of every pause shown before you paste it.</p>
+      <div class="summary">
+        <span><b>Break tags</b> work on Multilingual v2, Flash v2 and Flash v2.5 (max 3 seconds).</span>
+        <span><b>Eleven v3 / v4</b> need <code>[pause]</code>-style audio tags — SSML is ignored.</span>
+        <span><b>Fewer is better:</b> excess breaks make the delivery unstable.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="gen">
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="panel-head"><div class="card-title" style="margin:0"><span class="step">1</span><h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">Your script</h2></div>
+          <div class="flex" style="margin-left:auto"><button class="btn btn-sm" id="g-sample" type="button">Load sample</button></div>
+        </div>
+        <div class="panel-body">
+          <label class="field" for="g-text">Script</label>
+          <textarea id="g-text" style="min-height:220px" spellcheck="false" placeholder="Paste the script. Blank lines separate paragraphs."></textarea>
+          <div class="controls">
+            <div>
+              <label class="field" for="g-format">Output format</label>
+              <select id="g-format">
+                <option value="break">SSML &lt;break&gt; (v2 models)</option>
+                <option value="audio">Audio tags (v3 / v4)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field" for="g-place">Place pauses</label>
+              <select id="g-place">
+                <option value="turn">Before turn words (best)</option>
+                <option value="sentence">After every sentence</option>
+                <option value="paragraph">Between paragraphs only</option>
+                <option value="every">Every N words</option>
+              </select>
+            </div>
+            <div>
+              <label class="field" for="g-len">Pause length</label>
+              <select id="g-len">
+                <option value="0.2">0.2 s — breath</option>
+                <option value="0.35" selected>0.35 s — natural</option>
+                <option value="0.5">0.5 s — sentence</option>
+                <option value="0.8">0.8 s — paragraph</option>
+                <option value="1.2">1.2 s — section</option>
+                <option value="1.8">1.8 s — dramatic</option>
+                <option value="3">3 s — maximum</option>
+              </select>
+            </div>
+            <div>
+              <label class="field" for="g-every">N words (for “every”)</label>
+              <input type="number" id="g-every" min="5" max="100" step="1" value="20">
+            </div>
+          </div>
+          <p class="tiny muted" style="margin:10px 0 0">Break tags cap at 3 seconds. For longer silence, cut it in the editor.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div class="card-title" style="margin:0"><span class="step">2</span><h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">Output</h2></div>
+          <div class="flex" style="margin-left:auto">
+            <button class="btn btn-sm btn-primary" id="g-copy" type="button">Copy</button>
+            <button class="btn btn-sm" id="g-download" type="button">Download</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="stats" style="margin-top:0;grid-template-columns:1fr 1fr">
+            <div class="stat"><b id="g-count">0</b><span>pauses inserted</span></div>
+            <div class="stat"><b id="g-delta">0</b><span>characters added</span></div>
+          </div>
+          <div class="out mt-2" id="g-out" style="max-height:360px;min-height:180px"><span class="muted">Output appears here.</span></div>
+          <p class="tiny muted mt-1" id="g-warn"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mt-2">
+      <div class="panel-head"><h2>Where each pause lands</h2></div>
+      <div class="panel-body">
+        <div class="table-wrap" style="border:0">
+          <table>
+            <thead><tr><th>Placement</th><th>What it does</th><th>When to use</th></tr></thead>
+            <tbody>
+              <tr><td><b>Before turn words</b></td><td>Adds a pause before sentences that start with but, however, so, here, now, first, that’s why…</td><td>Default. This is where a human breathes and where a reveal lands.</td></tr>
+              <tr><td><b>After every sentence</b></td><td>One pause per sentence boundary.</td><td>Slow, deliberate narration. Risky on long scripts — too many tags destabilise the voice.</td></tr>
+              <tr><td><b>Between paragraphs</b></td><td>One pause per blank line.</td><td>Visual cuts, chapter breaks, section changes.</td></tr>
+              <tr><td><b>Every N words</b></td><td>Pause on a word boundary at a fixed interval.</td><td>Teleprompter-style pacing, or a voice that runs away with fast scripts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap narrow prose" style="padding-top:30px">
+    <h2>Break tags are standard SSML — but support is not</h2>
+    <p>The <code>&lt;break&gt;</code> element is part of SSML, the W3C markup language for speech. Most engines accept it, but the limits differ and that is where scripts break: ElevenLabs supports pauses up to three seconds on Multilingual v2, Flash v2 and Flash v2.5, and not at all on Eleven v3 and v4.</p>
+    <p>That last part is worth repeating, because it produces the most confusing bug report in AI voiceover: a perfectly valid break tag that gets read out loud. On v3 and v4 the model does not parse SSML, so the tag is just text. The replacement is an audio tag — <code>[pause]</code>, <code>[short pause]</code>, <code>[long pause]</code> — which the model interprets as a delivery instruction.</p>
+
+    <h3>How to test a pause in two minutes</h3>
+    <ol class="steps">
+      <li>Generate 3–4 sentences with one break in the middle, on the model you plan to use.</li>
+      <li>Listen with headphones and count the gap. If it is longer or shorter than you asked for, the model is interpolating — adjust the number, not the syntax.</li>
+      <li>If you hear “break time” or see the tag in the transcript, the model does not support SSML. Switch format above.</li>
+      <li>Only then add pauses to the full script, and keep them to the turns.</li>
+    </ol>
+
+    <h2>Pause length, by ear</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Length</th><th>Sounds like</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>0.2–0.35 s</td><td>A breath between phrases</td><td>Asides, lists, appositions</td></tr>
+          <tr><td>0.5 s</td><td>A sentence ending</td><td>Replacing a period where you want emphasis</td></tr>
+          <tr><td>0.8–1.2 s</td><td>A paragraph break</td><td>Visual cuts, topic changes</td></tr>
+          <tr><td>1.5–2 s</td><td>A deliberate silence</td><td>A reveal, a question left hanging</td></tr>
+          <tr><td>3 s</td><td>An awkward gap in most content</td><td>Only when you want discomfort</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Pauses are part of the text you submit, so they add characters to the bill. A 0.35-second break tag is nineteen characters; a hundred of them is nearly two thousand characters, which is a real slice of a 30,000-credit month. The counter above shows exactly what your choices add.</p>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details><summary>Does ElevenLabs support SSML break tags?</summary><p>Yes on Multilingual v2, Flash v2 and Flash v2.5, up to 3 seconds. No on Eleven v3 and v4 — use audio tags there.</p></details>
+      <details><summary>What is the correct syntax?</summary><p>A self-closing break with seconds: <code>&lt;break time="0.5s" /&gt;</code>. Not milliseconds.</p></details>
+      <details><summary>Why does adding breaks make it worse?</summary><p>Too many tags in one generation can make the speech speed up or add noise. Two or three per minute is the safe range.</p></details>
+      <details><summary>Do break tags work in other TTS services?</summary><p>They are standard SSML, so Amazon Polly, Google Cloud TTS and Azure accept the same element — but the maximum duration differs, so check the vendor limit.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="elevenlabs-pauses.html"><b>Pauses in ElevenLabs</b>The full model-by-model guide.</a>
+      <a href="./"><b>Script doctor</b>Find the sentences that no pause can save.</a>
+      <a href="script-length.html"><b>Length &amp; cost</b>What the tags add to the character count.</a>
+      <a href="ai-voiceover-script.html"><b>Script format</b>Six rules, model-agnostic.</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script>
+(function(){
+  var VR = window.VR, $ = function(id){ return document.getElementById(id); };
+  var TURN = ['but','however','so','because','now','here','first','second','third','finally','and','that',"that's",'why','still','yet','instead','then','next','also','look'];
+  var toastTimer;
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},1800); }
+
+  function tag(fmt, len, kind){
+    if (fmt === 'audio') {
+      if (kind === 'long') return len >= 0.8 ? '[long pause]' : '[pause]';
+      return len <= 0.35 ? '[short pause]' : '[pause]';
+    }
+    var sec = Math.min(3, Math.max(0.1, len));
+    return '<break time="' + sec.toFixed(sec < 1 ? 2 : 1).replace(/0$/,'').replace(/\.$/,'') + 's" />';
+  }
+
+  function startsTurn(s){
+    var w = (s.replace(/^["“'(\s]+/,'').split(/\s+/)[0]||'').toLowerCase().replace(/[^a-z']/g,'');
+    return TURN.indexOf(w) !== -1;
+  }
+
+  function build(){
+    var text = $('g-text').value;
+    if (!text.trim()){ $('g-out').innerHTML = '<span class="muted">Output appears here.</span>';
+      $('g-count').textContent='0'; $('g-delta').textContent='0'; $('g-warn').textContent=''; return; }
+    var fmt = $('g-format').value, place = $('g-place').value, len = parseFloat($('g-len').value), every = Math.max(5, parseInt($('g-every').value,10)||20);
+    var paras = VR.paragraphs(text);
+    var count = 0, out;
+
+    if (place === 'paragraph' || place === 'sentence' || place === 'turn'){
+      out = paras.map(function(p){
+        var ss = VR.sentences(p);
+        if (place === 'sentence'){
+          return ss.map(function(s,i){
+            if (i === ss.length-1) return s;
+            count++; return s.replace(/\s+$/,'') + ' ' + tag(fmt,len,'short');
+          }).join(' ');
+        }
+        if (place === 'turn'){
+          return ss.map(function(s,i){
+            if (i === 0) return s;
+            if (!startsTurn(s)) return s;
+            count++; return tag(fmt,len,'short') + ' ' + s;
+          }).join(' ');
+        }
+        return p;
+      }).join(place === 'paragraph' ? ' ' + tag(fmt,len,'long') + '\n\n' : '\n\n');
+      if (place === 'paragraph'){ count = Math.max(0, paras.length-1); }
+    } else {
+      /* every N words */
+      var words = text.split(/(\s+)/);
+      var wc = 0;
+      out = words.map(function(tok){
+        if (/^\s+$/.test(tok)) return tok;
+        wc++;
+        return (wc % every === 0) ? tok + ' ' + tag(fmt,len,'short') : tok;
+      }).join('');
+      count = Math.floor(wc / every);
+    }
+
+    $('g-out').textContent = out;
+    $('g-count').textContent = count;
+    var delta = out.length - text.length;
+    $('g-delta').textContent = (delta > 0 ? '+' : '') + delta.toLocaleString();
+    var warn = '';
+    if (fmt === 'break' && len >= 3) warn = 'Three seconds is the documented maximum on ElevenLabs v2 models. Longer pauses belong in the edit.';
+    else if (place === 'sentence' && count > 25) warn = count + ' tags in one generation is a lot — ElevenLabs documents instability with excessive breaks. Try “turn words” instead.';
+    else if (fmt === 'audio') warn = 'Audio tags are instructions, not markup: the same tag can land differently between voices. Check one generation before the full script.';
+    $('g-warn').textContent = warn;
+  }
+
+  ['g-text','g-format','g-place','g-len','g-every'].forEach(function(id){
+    $(id).addEventListener('input', build);
+    $(id).addEventListener('change', build);
+  });
+  $('g-sample').addEventListener('click', function(){ $('g-text').value = VR.SAMPLES.clean; build(); });
+  $('g-copy').addEventListener('click', function(){
+    var txt = $('g-out').textContent;
+    if (!txt.trim()) return toast('Nothing to copy yet');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){toast('Copied');}, function(){toast('Copy failed');});
+    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Copied'); }
+  });
+  $('g-download').addEventListener('click', function(){
+    var txt = $('g-out').textContent;
+    if (!txt.trim()) return toast('Nothing to download');
+    var blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'script-with-pauses.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); toast('Downloaded');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  build();
+})();
+</script>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+</body>
+</html>

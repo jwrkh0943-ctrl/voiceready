@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Format a Script for AI Voiceover — The 6 Rules (2026)</title>
+<meta name="description" content="AI voiceover script format that survives every TTS model: sentence length, spoken numbers, acronym decisions, one idea per paragraph, punctuation as stage direction, and a pronunciation list. With a before/after example.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to format a script for AI voiceover: the 6 rules">
+<meta property="og:description" content="The format that makes any text-to-speech model sound like it understood the script.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html#article",
+      "headline": "How to format a script for AI voiceover: the six rules",
+      "description": "A repeatable script format for text to speech: sentence length, numbers, acronyms, paragraphs, punctuation and pronunciation.",
+      "author": { "@type": "Organization", "name": "VoiceReady" },
+      "publisher": { "@type": "Organization", "name": "VoiceReady" },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I write numbers as digits or as words in an AI voiceover script?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Write them as words when the exact reading matters. Models normalise digits differently — one reads “$1,000,000” as “one million dollars”, another as “one thousand thousand dollars”. Words remove the ambiguity, and they cost the same characters." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should each paragraph be?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Two to four sentences, or about 40–60 words. Each paragraph becomes one beat in the timeline, so a paragraph is also one visual block in the edit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does formatting change how many credits a script costs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only slightly. Writing “six dollars a month” instead of “$6/mo” adds characters, but a handful per script. Removing an emoji or a URL saves more than the rewrite costs." }
+        },
+        {
+          "@type": "Question",
+          "name": "What punctuation should I avoid in TTS scripts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Parentheses, slashes, semicolons and repeated exclamation marks. They are either silent, spoken out loud, or they confuse the pause logic. Periods, commas and dashes do the same job predictably." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a><a href="tts-sound-human.html">Sound human</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Guide · 7 min read</span>
+      <h1>How to format a script for AI voiceover</h1>
+      <p class="lede">Six rules, in the order they change the audio. They are model-agnostic on purpose: a script written this way sounds better on Multilingual v2, on Eleven v4, and on whatever ships next year.</p>
+      <div class="summary">
+        <span><b>Sentences under 25 words</b> — the single highest-impact change.</span>
+        <span><b>Numbers and acronyms written as spoken</b> — removes the guesswork.</span>
+        <span><b>One idea per paragraph</b> — makes the beat sheet and the edit trivial.</span>
+      </div>
+    </div>
+  </article>
+
+  <div class="wrap narrow">
+    <div class="quick">
+      <div class="quick-line">
+        <div><h3>Score your script against the rules</h3>
+          <p class="tiny muted" style="margin:2px 0 0">Free, local, no account.</p></div>
+        <div style="margin-left:auto"><button class="btn btn-sm" id="q-sample" type="button">Use a sample</button></div>
+      </div>
+      <textarea id="q-text" style="min-height:120px" spellcheck="false" placeholder="Paste your script — VoiceReady checks rules 1 to 5 automatically."></textarea>
+      <div class="flex mt-1"><button class="btn btn-primary btn-sm" id="q-run" type="button">Scan it</button><span class="tiny muted">Up to 4,000 characters</span></div>
+      <div class="quick-result" id="q-result">
+        <div class="flex" style="align-items:baseline;gap:12px"><span class="qscore" id="q-score">—</span><span class="small" id="q-grade"></span></div>
+        <div class="qbar"><i id="q-bar" style="width:0"></i></div>
+        <ul class="qlist" id="q-list"></ul>
+        <p class="tiny muted" id="q-more"></p>
+        <a class="btn btn-sm" href="./">Open the full doctor →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow prose" style="padding-top:34px">
+    <h2>Rule 1 — Write for the ear, not the page</h2>
+    <p>A sentence that works on the page can be unreadable out loud. The model has no eyebrows, no shrug, no ability to go back and re-read a clause. Keep sentences to 12–18 words for short-form and under 25 for long-form, and cut at every “and”, “but” and “which”.</p>
+    <p>Read your draft out loud once. Each place you take a breath is a comma or a period you owe the model.</p>
+
+    <h2>Rule 2 — Write numbers the way they are spoken</h2>
+    <p>Digits are an invitation to improvise. The same “$1,000,000” is read as “one million dollars” by one ElevenLabs model and “one thousand thousand dollars” by another — this is documented behaviour, not a rumour. Prices, percentages, multipliers, years, versions and long digit strings all vary.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Draft</th><th>What can happen</th><th>Write instead</th></tr></thead>
+        <tbody>
+          <tr><td><code>$6/mo</code></td><td>“six slash m o”, or “six dollars mo”</td><td>six dollars a month</td></tr>
+          <tr><td><code>38%</code></td><td>“thirty-eight percent”, “thirty-eight per cent”, or the symbol skipped</td><td>thirty-eight percent</td></tr>
+          <tr><td><code>10k</code></td><td>“ten kay”</td><td>ten thousand</td></tr>
+          <tr><td><code>24/7</code></td><td>“twenty-four slash seven”</td><td>twenty-four seven</td></tr>
+          <tr><td><code>1,200</code></td><td>“one comma two hundred” on weaker normalisers</td><td>twelve hundred</td></tr>
+          <tr><td><code>2026</code></td><td>“two thousand twenty-six” (fine) or “two zero two six”</td><td>twenty twenty-six</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Rule 3 — Decide every acronym before the model does</h2>
+    <p>“API” is either “ay-pee-eye” or “appy” and the model picks per generation. “SaaS” is “sass” or “S A A S”. Write the first occurrence the way you want it read, with spaces between letters if you want letters: “A P I”. Then keep it consistent — a script that says “API” in one place and “A P I” in another will sound like two different narrators.</p>
+
+    <h2>Rule 4 — One idea per paragraph</h2>
+    <p>Blank lines are structural, not cosmetic. Each paragraph becomes one beat in the timeline, one visual block, and one natural pause. Two to four sentences, roughly 40–60 words. If a paragraph needs a heading in your head to make sense, it is two paragraphs.</p>
+    <p>This is also what makes a beat sheet possible: paragraph one is 0:00–0:14, paragraph two starts at 0:14, and the editor knows where to cut before listening to a single second.</p>
+
+    <h2>Rule 5 — Treat punctuation as stage direction</h2>
+    <ul>
+      <li><b>Period:</b> a breath, a beat, a new thought.</li>
+      <li><b>Comma:</b> a micro-pause; do not stack more than two in a sentence.</li>
+      <li><b>Dash:</b> an aside with momentum — works better than parentheses in TTS.</li>
+      <li><b>Ellipsis:</b> hesitation. Use it when the character doubts, not as a general pause.</li>
+      <li><b>Avoid:</b> parentheses, slashes, semicolons, repeated exclamation marks, emoji, URLs. Each is silent, spoken, or actively confusing.</li>
+    </ul>
+
+    <h2>Rule 6 — Keep a pronunciation list</h2>
+    <p>Every channel has five to ten words the model will get wrong forever: product names, place names, a founder's surname, a technical term. Put them in one list, fix the ones you can with spelling (“Open AI”, “A P I”), and put the rest in a pronunciation dictionary so the fix applies to every future generation instead of every retake.</p>
+
+    <h2>Before and after</h2>
+    <div class="grid-2" style="margin:16px 0">
+      <div class="card">
+        <h3 style="color:#FFA9B6;margin-bottom:8px">Before</h3>
+        <p class="small" style="font-family:var(--mono);font-size:.82rem;line-height:1.7">In 2024 we tested 1,200 shorts across 3 channels (yes, really) and the ones with AI voiceovers lost 38% of viewers in the first 8 seconds, which is why our SOP now sends every script through an API check before it goes to ElevenLabs v2 at $22/mo — the ROI math is brutal! 😅</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#B6F5C9;margin-bottom:8px">After</h3>
+        <p class="small" style="font-family:var(--mono);font-size:.82rem;line-height:1.7">In twenty twenty-four, we tested twelve hundred shorts across three channels. The ones with AI voiceovers lost thirty-eight percent of viewers in the first eight seconds.
+
+That is why every script now goes through an A P I check first. It costs twenty-two dollars a month, and it saves the retake.</p>
+      </div>
+    </div>
+    <p>The second version is longer in characters and much shorter in listening. It has three sentences instead of one, no symbols, no digits, and one turn the model can pause on.</p>
+
+    <div class="note"><b>The 60-second workflow:</b> paste the draft into the <a href="./">script doctor</a>, copy the corrected script, read it once out loud, add pauses where you breathed. That is the whole format, applied.</div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details><summary>Digits or words?</summary><p>Words, when the exact reading matters. It costs a few characters and removes an entire class of failure.</p></details>
+      <details><summary>How long should a paragraph be?</summary><p>Two to four sentences, 40–60 words. One paragraph equals one beat and one visual block.</p></details>
+      <details><summary>Does formatting change the credit cost?</summary><p>Barely. Spelling out numbers adds characters, but deleting a URL or emoji saves more than the rewrite costs.</p></details>
+      <details><summary>What punctuation should I avoid?</summary><p>Parentheses, slashes, semicolons and repeated exclamation marks. They are silent, spoken out loud, or they confuse the pause logic.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="./"><b>VoiceReady script doctor</b>Applies rules 1–5 to your draft automatically.</a>
+      <a href="elevenlabs-pauses.html"><b>Pauses in ElevenLabs</b>The right tag for your model.</a>
+      <a href="script-length.html"><b>Length &amp; cost</b>What the format does to runtime and credits.</a>
+      <a href="pronunciation-dictionary.html"><b>Pronunciation dictionary</b>Rule 6, permanently.</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/quick.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

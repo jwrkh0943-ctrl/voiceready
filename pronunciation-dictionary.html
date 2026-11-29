@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ElevenLabs Pronunciation Dictionary — Fix Brand Names in AI Voice (2026)</title>
+<meta name="description" content="How to stop an AI voice mispronouncing brand names forever: collect the risky words, choose an alias, build a PLS or TXT lexicon, upload it to ElevenLabs, and verify it. Includes a free generator that reads your script and builds the file.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/pronunciation-dictionary.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The AI voice pronunciation dictionary workflow">
+<meta property="og:description" content="Turn every mispronounced brand name into a dictionary entry instead of a retake.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/pronunciation-dictionary.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/pronunciation-dictionary.html#article",
+      "headline": "Fixing brand names in AI voice: the pronunciation dictionary workflow",
+      "description": "How to build and use an ElevenLabs pronunciation dictionary, with alias and phoneme examples.",
+      "author": { "@type": "Organization", "name": "VoiceReady" },
+      "publisher": { "@type": "Organization", "name": "VoiceReady" },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/pronunciation-dictionary.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/pronunciation-dictionary.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What file format does the ElevenLabs pronunciation dictionary use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ElevenLabs accepts a TXT file or a PLS lexicon. A PLS file is XML with one lexeme per word: a grapheme (the word as written) and either an alias (how it should be said) or phonemes in CMU Arpabet or IPA." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my dictionary entry not applied?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Dictionaries are case-sensitive, the first matching rule wins, and the dictionary has to be attached to the project or request you are generating. If a word is still wrong, check the exact casing and whether the model supports the tag type you used." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all ElevenLabs models support phoneme tags?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Phoneme tags work with the Flash v2 and Turbo v2 models, in English. Eleven v4 can read inline IPA wrapped in forward slashes. For other models, use an alias: a plain-language respelling the model can pronounce." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an alias better than phonemes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An alias is faster to write and easy to review, but it depends on how the model pronounces the replacement words. Phonemes are precise but need a phonetic alphabet and a model that supports them. Start with aliases, move to phonemes only for the words that stay wrong." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a><a href="tts-sound-human.html">Sound human</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Guide + generator · 7 min read</span>
+      <h1>Fixing brand names in AI voice: the dictionary workflow</h1>
+      <p class="lede">Retaking a generation because the model said “open ay-eye” instead of “OpenAI” is the most expensive way to fix pronunciation. A dictionary fixes it once, for every future video. Here is the whole workflow, including the file format.</p>
+      <div class="summary">
+        <span><b>Aliases first</b> — plain respellings the model already knows how to say.</span>
+        <span><b>Phonemes second</b> — only for the words aliases cannot save.</span>
+        <span><b>Case-sensitive, first match wins</b> — the two rules that cause “my dictionary isn't working”.</span>
+      </div>
+    </div>
+  </article>
+
+  <div class="wrap narrow">
+    <div class="quick" id="pd">
+      <div class="quick-line">
+        <div><h3>Build the word list from your script</h3>
+          <p class="tiny muted" style="margin:2px 0 0">Paste a script and get every acronym and brand name the model has to guess.</p></div>
+        <div style="margin-left:auto"><button class="btn btn-sm" id="pd-sample" type="button">Use a sample</button></div>
+      </div>
+      <textarea id="pd-text" style="min-height:110px" spellcheck="false" placeholder="Paste your script here."></textarea>
+      <div class="flex mt-1">
+        <button class="btn btn-primary btn-sm" id="pd-run" type="button">List the risky words</button>
+        <button class="btn btn-sm" id="pd-pls" type="button">Copy PLS file</button>
+        <button class="btn btn-sm" id="pd-csv" type="button">Copy CSV</button>
+      </div>
+      <div class="quick-result" id="pd-result">
+        <div class="table-wrap" style="border:0;margin-top:12px">
+          <table>
+            <thead><tr><th>Word</th><th>Why it is a risk</th><th>Alias to try</th></tr></thead>
+            <tbody id="pd-body"></tbody>
+          </table>
+        </div>
+        <p class="tiny muted" id="pd-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow prose" style="padding-top:32px">
+    <h2>What the dictionary actually does</h2>
+    <p>A pronunciation dictionary is a list of rules attached to a project or a request. Each rule has a <b>grapheme</b> — the text as written — and a replacement, which is either an <b>alias</b> (plain words that sound right) or <b>phonemes</b> (a phonetic transcription). When the model meets the grapheme, it uses the replacement instead of guessing.</p>
+    <p>ElevenLabs accepts the list as a TXT file or a PLS lexicon, and you can attach it in a Studio project or send it with an API request. Two behaviours matter more than the format: matching is <b>case-sensitive</b>, and the dictionary is checked from start to end using the <b>first</b> rule that matches.</p>
+
+    <h2>Step 1 — Collect the words</h2>
+    <p>You are looking for words where the spelling does not tell the model how to say it: acronyms, camel-case product names, imported brand names, surnames, technical terms. The generator above scans a script and lists them in seconds; the script doctor does the same and also flags the ones that will break a sentence.</p>
+
+    <h2>Step 2 — Decide the reading</h2>
+    <p>Write the answer to “how does this sound?” in ordinary words, because that is all an alias is. Keep it short and unambiguous.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Word</th><th>Alias</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>API</code></td><td>A P I</td><td>Spaced letters force letter-by-letter reading</td></tr>
+          <tr><td><code>OpenAI</code></td><td>Open A I</td><td>Splits the camel case and spells the last two letters</td></tr>
+          <tr><td><code>ElevenLabs</code></td><td>Eleven Labs</td><td>Two ordinary English words</td></tr>
+          <tr><td><code>SaaS</code></td><td>sass</td><td>The spoken form, not the letters</td></tr>
+          <tr><td><code>2026</code> (as a year)</td><td>twenty twenty-six</td><td>A year, not a cardinal number</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Do not use all-caps to force emphasis. Some models read all-caps as an acronym and spell it out; you have then traded one problem for a worse one.</p>
+
+    <h2>Step 3 — Build the file</h2>
+    <p>The PLS lexicon is XML. One lexeme per word, grapheme plus alias:</p>
+    <div class="out" style="margin:14px 0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;lexicon version="1.0" xmlns="http://www.w3.org/2005/01/pronunciation-lexicon"
+  alphabet="cmu-arpabet" xml:lang="en-US"&gt;
+  &lt;lexeme&gt;
+    &lt;grapheme&gt;OpenAI&lt;/grapheme&gt;
+    &lt;alias&gt;Open A I&lt;/alias&gt;
+  &lt;/lexeme&gt;
+  &lt;lexeme&gt;
+    &lt;grapheme&gt;API&lt;/grapheme&gt;
+    &lt;alias&gt;A P I&lt;/alias&gt;
+  &lt;/lexeme&gt;
+&lt;/lexicon&gt;</div>
+    <p>When aliases are not enough, replace the alias with phonemes. ElevenLabs supports CMU Arpabet and IPA in phoneme tags for the Flash v2 and Turbo v2 models — English only. For example, “Madison” in CMU Arpabet is <code>M AE1 D IH0 S AH0 N</code>. Eleven v4 takes another route: it reads IPA directly in the text when it is wrapped in forward slashes, like <code>/ˌbaɪoʊˈkemɪstri/</code>.</p>
+
+    <h2>Step 4 — Attach and verify</h2>
+    <ol class="steps">
+      <li>Add the file to the project or API call you are generating from. A dictionary that is uploaded but not attached does nothing.</li>
+      <li>Generate one sentence containing the hardest word.</li>
+      <li>Listen. If it is still wrong, check casing first: <code>OpenAI</code> and <code>openai</code> are different rules.</li>
+      <li>If it is right, keep the file with the project — it is now part of the channel's production system, not a one-off fix.</li>
+    </ol>
+
+    <h2>The limits worth knowing</h2>
+    <ul>
+      <li><b>Aliases inherit their own pronunciation.</b> If the model says “Labs” oddly, your alias is odd too. Test the replacement words alone.</li>
+      <li><b>Phonemes are model-specific.</b> A dictionary written for Flash v2 does nothing on Eleven v4, and vice versa.</li>
+      <li><b>Not every surface uses dictionaries.</b> Pronunciation dictionaries are documented for Studio, Dubbing Studio and Speech Synthesis via the API — check the surface you publish from.</li>
+      <li><b>Files do not update audio automatically.</b> After a dictionary change, the affected segments need regenerating.</li>
+    </ul>
+
+    <div class="note"><b>The cheap alternative:</b> if the word appears twice in one script, just spell it the way you want inside the text — “Open A I” — and skip the dictionary. Use a dictionary when the word appears in every video, which is most brand names on an established channel.</div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details><summary>What format does the dictionary use?</summary><p>TXT or PLS. A PLS lexicon is XML with one lexeme per word: grapheme plus alias or phonemes.</p></details>
+      <details><summary>Why is my entry ignored?</summary><p>Case sensitivity, first-match-wins, and whether the dictionary is attached to the request. Check all three.</p></details>
+      <details><summary>Do all models support phoneme tags?</summary><p>No — Flash v2 and Turbo v2, English only. Eleven v4 reads inline IPA instead.</p></details>
+      <details><summary>Alias or phonemes?</summary><p>Alias first: fast, readable, good enough for most brand names. Phonemes for the stubborn ones.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="./"><b>VoiceReady script doctor</b>Builds the word list from your script in one pass.</a>
+      <a href="tts-sound-human.html"><b>Why AI voices sound robotic</b>Mispronounced names are cause #4.</a>
+      <a href="ai-voiceover-script.html"><b>Script format</b>The six rules, including pronunciation.</a>
+      <a href="elevenlabs-pauses.html"><b>Pauses</b>The other half of sounding human.</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script>
+(function(){
+  var VR = window.VR, $ = function(id){ return document.getElementById(id); };
+  var rows = [];
+  function render(){
+    rows = VR.pronunciation($('pd-text').value);
+    $('pd-result').classList.add('on');
+    if (!rows.length){
+      $('pd-body').innerHTML = '<tr><td colspan="3" class="muted">No acronyms or brand names found. Try the sample.</td></tr>';
+      $('pd-note').textContent = '';
+      return;
+    }
+    $('pd-body').innerHTML = rows.map(function(r){
+      return '<tr><td class="mono">' + VR.esc(r.word) + '</td><td>' + VR.esc(r.why) + '</td><td class="mono">' + VR.esc(r.say) + '</td></tr>';
+    }).join('');
+    $('pd-note').textContent = rows.length + ' words. Edit the alias column by hand if a suggestion sounds wrong — the generator only splits and spaces what you wrote.';
+  }
+  $('pd-run').addEventListener('click', render);
+  $('pd-sample').addEventListener('click', function(){ $('pd-text').value = VR.SAMPLES.messy; render(); });
+  $('pd-pls').addEventListener('click', function(){
+    if (!rows.length) { render(); }
+    if (!rows.length) return;
+    var txt = VR.pronPls(rows);
+    copy(txt);
+  });
+  $('pd-csv').addEventListener('click', function(){
+    if (!rows.length) { render(); }
+    if (!rows.length) return;
+    copy(VR.pronCsv(rows));
+  });
+  function copy(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ note('Copied to clipboard'); }, function(){ note('Copy failed — select and copy manually'); });
+    else note('Select and copy manually');
+  }
+  function note(m){ var n = $('pd-note'); n.textContent = m; }
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

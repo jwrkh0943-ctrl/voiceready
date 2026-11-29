@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About &amp; Privacy — VoiceReady</title>
+<meta name="description" content="What VoiceReady is, how it runs entirely in your browser, what it does not collect, and which links are affiliate links.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/about.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#08060E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a><a href="tts-sound-human.html">Sound human</a><a href="about.html" aria-current="page">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">About &amp; privacy</span>
+      <h1>The boring page, done properly</h1>
+      <p class="lede">What this site is, what happens to the text you paste, and how the links are paid for.</p>
+    </div>
+  </section>
+
+  <section class="wrap narrow prose" style="padding-top:10px">
+    <h2>What VoiceReady is</h2>
+    <p>VoiceReady is a free script doctor for AI voiceovers: a scanner that finds the numbers, acronyms, brand names, long sentences and symbols that text-to-speech models read badly, and a small workshop that turns your draft into a corrected script, a beat sheet, caption cards and a pronunciation list.</p>
+    <p>It exists because the expensive part of AI voiceover is not the subscription — it is the retake. A model that reads “one thousand thousand dollars” instead of “one million dollars” costs you a full regeneration, and a listener who notices costs you the next video. Checking the script takes seconds and costs nothing.</p>
+    <p>VoiceReady is an independent project, built and maintained alongside <a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a>, a free safe-zone checker for vertical video.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Static files only.</strong> The whole site is HTML, CSS and JavaScript served by GitHub Pages. No application server, no database.</li>
+      <li><strong>Everything runs in your tab.</strong> Your script is read by the JavaScript in this page and processed in memory. It is never sent anywhere.</li>
+      <li><strong>No accounts.</strong> There is nothing to sign up for and nothing to log into.</li>
+      <li><strong>No third-party scripts.</strong> No analytics, no fonts loaded from a CDN, no tracking pixels, no advertising code.</li>
+      <li><strong>No storage.</strong> The tool does not write your script to cookies or local storage, so a refresh or a closed tab clears it.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p><strong>What we collect: nothing.</strong> VoiceReady has no forms that submit, no user accounts and no server of its own. Text you paste stays in your browser's memory for as long as the tab is open.</p>
+    <p><strong>Hosting.</strong> The pages are served by GitHub Pages. As with any website, the hosting provider receives the technical request (IP address, browser, page) needed to deliver the page and may keep logs under its own policy — that is GitHub's infrastructure, not a VoiceReady feature. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+    <p><strong>Links you click.</strong> If you follow an affiliate link (ElevenLabs, Gumroad), the destination site will use cookies or similar identifiers under its own policy from that moment. Nothing is passed to them by this page before you click.</p>
+    <p><strong>Your clipboard.</strong> The copy buttons use your browser's clipboard API. The copied text goes straight to your clipboard, not to a server.</p>
+    <p><strong>Children.</strong> This is a production tool for creators; it collects no personal data from anyone.</p>
+
+    <h2>Affiliate disclosure</h2>
+    <p>Some outbound links on this site are affiliate links, including links to ElevenLabs and to digital products on Gumroad. If you subscribe or buy through one, VoiceReady may earn a commission at no additional cost to you. It does not change the price you pay, and it does not change what the tools calculate: the plan-fit result comes from published list prices and your character count, not from a commercial agreement.</p>
+    <p>Prices and plan allowances were checked in <strong>November 2026</strong> and are shown with that date. Voice tool pricing changes often — the checker uses the numbers in <code>assets/js/engine.js</code>, and the site is updated when they change.</p>
+
+    <h2>Accuracy</h2>
+    <p>The scan is a heuristic. It is built from documented model behaviour and from the patterns that reliably break text-to-speech, but models update, voices differ, and two generations of the same text are never identical. Use the ready score as a checklist that saves you the obvious retakes, then listen before you publish.</p>
+    <p>Nothing here is legal, financial or platform-policy advice. If a platform's rules matter to your project, read the platform's rules.</p>
+
+    <h2>Contact</h2>
+    <p>The fastest route is the <a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>, where a message reaches the same person who maintains this site. Feature requests that make the scanner catch one more real failure are genuinely welcome.</p>
+
+    <div class="related" style="margin-top:30px">
+      <a href="./"><b>Open the script doctor</b>Scan a script in one paste.</a>
+      <a href="script-length.html"><b>Length &amp; cost calculator</b>Words → runtime → credits → plan.</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

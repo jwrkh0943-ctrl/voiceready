@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script Length &amp; ElevenLabs Cost Calculator — Words, Runtime, Credits (2026)</title>
+<meta name="description" content="How many words is a 60-second video? Paste a script or type a word count to get runtime, characters, ElevenLabs credits and the cheapest plan that covers it — including how many videos a month each plan allows.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/script-length.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoiceReady">
+<meta property="og:title" content="Script length &amp; ElevenLabs cost calculator">
+<meta property="og:description" content="Words → runtime → credits → the plan that covers it. Free calculator, no sign-up.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/script-length.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/script-length.html#calc",
+      "name": "Script Length & ElevenLabs Cost Calculator",
+      "url": "https://jwrkh0943-ctrl.github.io/voiceready/script-length.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (browser)",
+      "description": "Converts a voiceover script into runtime, characters, ElevenLabs credits and the cheapest monthly plan that covers a publishing schedule.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/script-length.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many words is a 60-second video?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At a normal narration pace of 150 words per minute, a 60-second video is about 150 words. Fast short-form delivery runs 165–175 words per minute, so a 60-second script lands near 165–175 words. Plan for 140–150 words if you also need room for a pause at the start and the end." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does 1,000 characters of AI speech take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "English averages roughly 5.8 characters per word including spaces, so 1,000 characters is about 172 words. At 150 words per minute that is roughly 69 seconds of audio; at 165 words per minute it is about 63 seconds." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many credits does ElevenLabs use per character?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Text to Speech in the ElevenLabs web app uses about one credit per character, spaces included, for every model. Through the API, the Flash and Turbo models use 0.5 credits per character while the higher-quality models use 1. Your monthly allowance is spent by characters, not by minutes of finished audio." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ElevenLabs plan do I need for weekly videos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on script length and retakes. A 10-minute video is roughly 8,700 characters, so four of them a month is about 35,000 credits: Starter (30,000) is just short, Creator (121,000) covers it with room for retakes. Remember that every regeneration spends the characters again, which is why checking the script first saves money." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the pause tags count as characters?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Break tags and audio tags are part of the text you submit, so they are counted in the character total. A handful of short pauses is negligible; a tag after every sentence adds thousands of characters to a long script and can also make the delivery unstable." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>
+      Voice<span class="dot">Ready</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a>
+      <a href="script-length.html" aria-current="page">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a>
+      <a href="tts-sound-human.html">Sound human</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Calculator · no sign-up</span>
+      <h1>Script length &amp; ElevenLabs cost calculator</h1>
+      <p class="lede">Paste a script, or type a word count, and get the runtime, the characters you will pay for, the credits it costs and the smallest plan that covers your publishing schedule.</p>
+      <div class="summary">
+        <span><b>150 words ≈ 60 seconds</b> at a normal narration pace; short-form delivery runs 165–175 wpm.</span>
+        <span><b>1 credit ≈ 1 character</b> on the ElevenLabs web app, spaces included.</span>
+        <span><b>Retakes are not free</b> — every regeneration spends the characters again.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="calc" style="padding-bottom:20px">
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="card-title" style="margin:0"><span class="step">1</span><h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">The script</h2></div>
+        </div>
+        <div class="panel-body">
+          <label class="field" for="calc-script">Paste a script (optional — it fills the numbers below)</label>
+          <textarea id="calc-script" style="min-height:150px" spellcheck="false" placeholder="Paste your script, or skip this and type a word count below."></textarea>
+
+          <div class="controls" style="grid-template-columns:1fr 1fr">
+            <div>
+              <label class="field" for="f-words">Words</label>
+              <input type="number" id="f-words" min="0" step="1" value="150" inputmode="numeric">
+            </div>
+            <div>
+              <label class="field" for="f-chars">Characters (billed)</label>
+              <input type="number" id="f-chars" min="0" step="1" value="870" inputmode="numeric">
+            </div>
+            <div>
+              <label class="field" for="f-wpm">Speaking pace — <span id="f-wpm-out">150 wpm</span></label>
+              <input type="range" id="f-wpm" min="120" max="180" step="1" value="150">
+            </div>
+            <div>
+              <label class="field" for="f-videos">Videos per month</label>
+              <input type="number" id="f-videos" min="1" max="200" step="1" value="4" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="chips" style="margin-top:14px">
+            <button class="chip" data-preset="60" type="button">60-second Short</button>
+            <button class="chip" data-preset="30" type="button">30-second Short</button>
+            <button class="chip" data-preset="480" type="button">8-minute long-form</button>
+            <button class="chip" data-preset="600" type="button">10-minute video</button>
+          </div>
+          <p class="tiny muted" style="margin:10px 0 0">Presets set a word count at your current pace. Editing a number switches the calculator to that number, and the text box clears the next time you paste.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="card-title" style="margin:0"><span class="step">2</span><h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">The answer</h2></div>
+        </div>
+        <div class="panel-body">
+          <div class="stats" style="margin-top:0">
+            <div class="stat"><b id="r-time">1:00</b><span>runtime</span></div>
+            <div class="stat"><b id="r-words">150</b><span>words</span></div>
+            <div class="stat"><b id="r-chars">870</b><span>characters</span></div>
+            <div class="stat"><b id="r-credits">870</b><span>credits / video</span></div>
+          </div>
+          <div class="plan" id="r-plan" style="margin-top:16px"></div>
+          <div class="stats" style="margin-top:14px;grid-template-columns:1fr 1fr">
+            <div class="stat"><b id="r-month-credits">0</b><span>credits / month</span></div>
+            <div class="stat"><b id="r-month-cost">$0</b><span>planned monthly cost</span></div>
+          </div>
+          <p class="tiny muted" style="margin:12px 0 0" id="r-note">Text to Speech bills about 1 credit per character on the web app. Through the API, Flash and Turbo bill 0.5.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mt-2">
+      <div class="panel-head"><h2>Plan by plan — how many videos this length fits</h2></div>
+      <div class="panel-body" style="padding:0">
+        <div class="table-wrap" style="border:0;border-radius:0">
+          <table>
+            <thead><tr><th>Plan</th><th class="num">Price / mo</th><th class="num">Credits / mo</th><th class="num">Videos at this length</th><th class="num">Cost per video</th><th>Licence</th></tr></thead>
+            <tbody id="plan-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mt-2">
+      <div class="panel-head"><h2>Reverse it — how many words do I need?</h2></div>
+      <div class="panel-body">
+        <div class="controls" style="grid-template-columns:1fr 1fr 1fr;align-items:end">
+          <div>
+            <label class="field" for="f-seconds">Target length (seconds)</label>
+            <input type="number" id="f-seconds" min="5" max="3600" step="1" value="60" inputmode="numeric">
+          </div>
+          <div>
+            <label class="field" for="f-wpm2">Speaking pace — <span id="f-wpm2-out">150 wpm</span></label>
+            <input type="range" id="f-wpm2" min="120" max="180" step="1" value="150">
+          </div>
+          <div class="stat" style="border:1px solid var(--line);border-radius:12px">
+            <b id="r-target-words">150</b><span>words for this length</span>
+          </div>
+        </div>
+        <p class="tiny muted" style="margin:10px 0 0">Subtract about 10% if you use several pauses, and keep the last two seconds free so the edit does not clip your line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap prose narrow" style="padding-top:26px">
+    <h2>How the numbers work</h2>
+    <p><strong>Runtime</strong> comes from words divided by your speaking pace. Narration sits around 140–150 words per minute, TikTok and Shorts voiceovers run 165–175, and audiobook-style read-aloud sits near 130. Pick the pace that matches the finished edit, not the pace you imagine while writing.</p>
+    <p><strong>Characters</strong> are what you actually pay for. ElevenLabs bills Text to Speech at roughly one credit per character, spaces and punctuation included, and every model costs the same on the web app. Through the API, the Flash and Turbo models bill 0.5 credits per character. A 10-minute script of about 8,700 characters costs the same whether it is read by a cheap model or an expensive one — only the API split changes.</p>
+    <p><strong>Retakes</strong> are the line item nobody budgets for. If you generate a 1,500-character script four times while adjusting emphasis, you spent 6,000 credits on one minute of audio. That is exactly why a script check before generation is worth more than a cheaper plan.</p>
+
+    <h3>Common conversions</h3>
+    <div class="table-wrap" style="margin:16px 0">
+      <table>
+        <thead><tr><th>Target</th><th class="num">Words</th><th class="num">Characters ≈</th><th class="num">Credits (web)</th></tr></thead>
+        <tbody>
+          <tr><td>15-second Short</td><td class="num">38</td><td class="num">220</td><td class="num">220</td></tr>
+          <tr><td>30-second Short</td><td class="num">75</td><td class="num">440</td><td class="num">440</td></tr>
+          <tr><td>60-second Short</td><td class="num">150</td><td class="num">870</td><td class="num">870</td></tr>
+          <tr><td>5-minute video</td><td class="num">750</td><td class="num">4,350</td><td class="num">4,350</td></tr>
+          <tr><td>8-minute video</td><td class="num">1,200</td><td class="num">6,960</td><td class="num">6,960</td></tr>
+          <tr><td>10-minute video</td><td class="num">1,500</td><td class="num">8,700</td><td class="num">8,700</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny muted">Estimates at 150 words per minute and 5.8 characters per word including spaces. Your own script will drift a few percent either way; paste it above for the exact count.</p>
+
+    <h3>Which plan actually covers a weekly channel?</h3>
+    <p>At one 8-minute video a week — about 6,960 characters each — you need roughly 28,000 credits a month before retakes. That is why <strong>Starter (30,000 credits, $6/month)</strong> feels like it should work and then does not: two regenerations and you are out. <strong>Creator (121,000 credits, $22/month)</strong> leaves room for about 17 videos at that length, which is the realistic cushion for a weekly upload plus a Shorts repurpose of each.</p>
+    <p>The pattern is the same at every tier: compare the plan to <em>your characters including retakes</em>, not to the finished minutes. The calculator above multiplies by your monthly video count, so the percentage it shows is the honest one.</p>
+
+    <div class="note"><b>Before you upgrade:</b> run the script through the <a href="./">VoiceReady script doctor</a>. Numbers, acronyms, brand names and 30-word sentences are the four things that send a generation back for a retake. Fixing them in the draft costs nothing.</div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details open><summary>How many words is a 60-second video?</summary><p>About 150 at a normal narration pace, 165–175 for fast short-form delivery. Leave a little headroom: 140 words plus a beat of silence reads better than 165 words crammed in.</p></details>
+      <details><summary>How long is 1,000 characters of AI speech?</summary><p>Roughly 172 words, so about 69 seconds at 150 wpm and 63 seconds at 165 wpm.</p></details>
+      <details><summary>How many credits per character does ElevenLabs use?</summary><p>About 1 credit per character in the web app for every model; 0.5 per character for Flash and Turbo through the API.</p></details>
+      <details><summary>Do pause tags count as characters?</summary><p>Yes — tags are part of the submitted text. A few pauses are negligible; a tag after every sentence adds thousands of characters and can destabilise the delivery.</p></details>
+      <details><summary>Why does my credit count differ from the tool's?</summary><p>Because ElevenLabs counts exactly what you submit, including line breaks, tags and any text you paste from a document with hidden characters. Paste the final version, not the draft.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="./"><b>VoiceReady script doctor</b>Find the lines that will cost you a retake.</a>
+      <a href="elevenlabs-pauses.html"><b>Pauses in ElevenLabs</b>The right tag for each model.</a>
+      <a href="ai-voiceover-script.html"><b>Format a script for AI voiceover</b>Six rules that survive every model.</a>
+      <a href="pronunciation-dictionary.html"><b>Pronunciation dictionary workflow</b>Fix brand names once, not every video.</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you. Prices checked November 2026.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script>
+(function(){
+  var VR = window.VR, $ = function(id){ return document.getElementById(id); };
+  var ELEVEN = 'https://try.elevenlabs.io/t0wwjabuaaqx';
+  var manual = false;
+
+  function read(){ 
+    var words = Math.max(0, parseInt($('f-words').value, 10) || 0);
+    var chars = Math.max(0, parseInt($('f-chars').value, 10) || 0);
+    var wpm = +$('f-wpm').value;
+    var videos = Math.max(1, parseInt($('f-videos').value, 10) || 1);
+    return { words: words, chars: chars || Math.round(words * 5.8), wpm: wpm, videos: videos };
+  }
+
+  function money(n){ return n === 0 ? '$0' : '$' + (n < 1 ? n.toFixed(2) : n.toFixed(n % 1 === 0 ? 0 : 2)); }
+
+  function update(){
+    var d = read();
+    var seconds = d.words / d.wpm * 60;
+    $('r-time').textContent = VR.fmtTime(seconds);
+    $('r-words').textContent = d.words.toLocaleString();
+    $('r-chars').textContent = d.chars.toLocaleString();
+    $('r-credits').textContent = d.chars.toLocaleString();
+
+    var monthly = d.chars * d.videos;
+    var fit = VR.planFit(monthly);
+    $('r-month-credits').textContent = monthly.toLocaleString();
+
+    var box = $('r-plan');
+    if (fit.over){
+      box.className = 'plan over';
+      box.innerHTML = '<div class="plan-top"><span class="plan-name">More than one Pro month</span></div>' +
+        '<p>' + monthly.toLocaleString() + ' credits a month at ' + d.videos + ' videos × ' + d.chars.toLocaleString() +
+        ' characters. That is above Pro (600,000). Split the videos across two accounts, shorten the scripts, or move up to Scale (1.8M).</p>' +
+        '<div class="actions"><a class="btn btn-primary btn-sm" href="' + ELEVEN + '" target="_blank" rel="sponsored noopener">See plans →</a></div>';
+      $('r-month-cost').textContent = '$299+';
+    } else {
+      var p = fit.plan;
+      $('r-month-cost').textContent = money(p.price);
+      var pct = Math.min(100, fit.pct);
+      box.className = 'plan';
+      box.innerHTML = '<div class="plan-top"><span class="plan-name">' + p.name + ' — ' + (p.price === 0 ? 'free' : '$' + p.price + '/mo') + '</span>' +
+        '<span class="plan-price">' + fit.pct + '% of the month</span></div>' +
+        '<p><b>' + d.videos + ' videos</b> at ' + d.chars.toLocaleString() + ' characters uses ' + monthly.toLocaleString() +
+        ' of ' + p.credits.toLocaleString() + ' credits.' + (fit.pct > 80 ? ' That is tight — any retake pushes you over.' : '') + '</p>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="tiny muted" style="margin:6px 0 0">' + p.note + '. Cost per finished video on this plan: ' + money(fit.perVideo) + '.</p>' +
+        '<div class="actions"><a class="btn btn-primary btn-sm" href="' + ELEVEN + '" target="_blank" rel="sponsored noopener">' +
+        (p.price === 0 ? 'Start free' : 'Start on ' + p.name + ' →') + '</a><a class="btn btn-sm" href="./">Check the script first</a></div>';
+    }
+
+    var rows = VR.PLANS.map(function(p){
+      var vids = Math.floor(p.credits / Math.max(1, d.chars));
+      var per = vids ? p.price / vids : 0;
+      var isFit = fit.plan && fit.plan.name === p.name;
+      return '<tr' + (isFit ? ' style="background:rgba(124,92,255,.12)"' : '') + '><td><b>' + p.name + '</b>' + (isFit ? ' <span class="tag" style="margin-left:6px">cheapest fit</span>' : '') + '</td>' +
+        '<td class="num">' + (p.price === 0 ? 'free' : '$' + p.price) + '</td>' +
+        '<td class="num">' + p.credits.toLocaleString() + '</td>' +
+        '<td class="num">' + (vids ? vids.toLocaleString() : '—') + '</td>' +
+        '<td class="num">' + (vids ? money(per) : '—') + '</td>' +
+        '<td>' + (p.commercial ? 'Commercial' : p.note) + '</td></tr>';
+    }).join('');
+    /* add an over-Pro hint row */
+    $('plan-rows').innerHTML = rows;
+
+    var sec = Math.max(1, parseInt($('f-seconds').value, 10) || 60);
+    var wpm2 = +$('f-wpm2').value;
+    $('r-target-words').textContent = Math.round(sec / 60 * wpm2).toLocaleString();
+  }
+
+  /* script → numbers */
+  var t;
+  $('calc-script').addEventListener('input', function(){
+    clearTimeout(t);
+    var v = this.value;
+    if (!v.trim()) return;
+    t = setTimeout(function(){
+      var st = VR.stats(v, { wpm: +$('f-wpm').value });
+      manual = false;
+      $('f-words').value = st.words;
+      $('f-chars').value = st.chars;
+      update();
+    }, 180);
+  });
+
+  ['f-words','f-chars','f-wpm','f-videos','f-seconds','f-wpm2'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if (id === 'f-wpm'){ $('f-wpm-out').textContent = this.value + ' wpm'; }
+      if (id === 'f-wpm2'){ $('f-wpm2-out').textContent = this.value + ' wpm'; }
+      if (id === 'f-words' || id === 'f-chars'){ manual = true; $('calc-script').value = ''; }
+      update();
+      if (id === 'f-wpm'){ syncPresetHint(); }
+    });
+  });
+
+  function syncPresetHint(){
+    document.querySelectorAll('[data-preset]').forEach(function(b){
+      b.classList.toggle('is-active', false);
+    });
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sec = +btn.getAttribute('data-preset');
+      var wpm = +$('f-wpm').value;
+      var words = Math.round(sec / 60 * wpm);
+      $('f-words').value = words;
+      $('f-chars').value = Math.round(words * 5.8);
+      $('calc-script').value = '';
+      update();
+    });
+  });
+
+  $('year').textContent = new Date().getFullYear();
+  update();
+})();
+</script>
+</body>
+</html>

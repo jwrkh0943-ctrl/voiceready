@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Add Pauses in ElevenLabs (Break Tags vs Audio Tags, 2026)</title>
+<meta name="description" content="The right pause syntax depends on the model: break tags work on Multilingual v2, Flash v2 and v2.5 (up to 3 seconds); Eleven v3 and v4 need audio tags like [pause]. Exact examples, a generator, and the mistakes that make delivery worse.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to add pauses in ElevenLabs — model by model">
+<meta property="og:description" content="Break tags on v2 models, audio tags on v3/v4, punctuation everywhere. Exact syntax and where each one fails.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html#article",
+      "headline": "How to add pauses in ElevenLabs (break tags vs audio tags)",
+      "description": "Model-by-model pause syntax for ElevenLabs text to speech, with examples and the failure modes to avoid.",
+      "author": { "@type": "Organization", "name": "VoiceReady" },
+      "publisher": { "@type": "Organization", "name": "VoiceReady" },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my break tag show up as spoken text?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Almost always because the model does not support SSML break tags. Eleven v3 and Eleven v4 ignore SSML entirely; on those models use bracketed audio tags such as [pause] or [short pause], or shape the pause with punctuation." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can an ElevenLabs pause be?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break tags on Multilingual v2, Flash v2 and Flash v2.5 handle pauses up to three seconds. Longer silence is better cut in the editor than asked for in the tag." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use too many pauses?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. ElevenLabs documents that an excessive number of breaks in one generation can make the speech speed up or add noise and artifacts. Two or three well-placed pauses per minute beat one after every sentence." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do pause tags cost credits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tags are part of the text you submit, so they count toward the character count, and characters are what your monthly allowance is spent on. A handful is negligible; a tag after every sentence in a long script is not." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html" aria-current="page">Pauses</a>
+      <a href="tts-sound-human.html">Sound human</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Guide · 6 min read</span>
+      <h1>How to add pauses in ElevenLabs</h1>
+      <p class="lede">There are three ways to make an AI voice stop talking, and picking the wrong one for your model is why the syntax sometimes appears in the audio, read out loud. Here is the version that works on each model family, with the exact strings.</p>
+      <div class="summary">
+        <span><b>Eleven v4 and v3:</b> no SSML. Use audio tags like <code>[pause]</code>, plus punctuation.</span>
+        <span><b>Multilingual v2, Flash v2, Flash v2.5:</b> <code>&lt;break time="0.5s" /&gt;</code>, up to 3 seconds.</span>
+        <span><b>Nobody:</b> a break tag after every sentence. Excess breaks destabilise the delivery.</span>
+      </div>
+    </div>
+  </article>
+
+  <div class="wrap narrow">
+    <div class="quick">
+      <div class="quick-line">
+        <div><h3>Check your script before you generate</h3>
+          <p class="tiny muted" style="margin:2px 0 0">Free, in your browser. Nothing is uploaded.</p></div>
+        <div style="margin-left:auto"><button class="btn btn-sm" id="q-sample" type="button">Use a sample</button></div>
+      </div>
+      <textarea id="q-text" style="min-height:120px" spellcheck="false" placeholder="Paste a paragraph. VoiceReady finds the number, acronym and sentence problems that make a pause sound wrong even when the tag is right."></textarea>
+      <div class="flex mt-1">
+        <button class="btn btn-primary btn-sm" id="q-run" type="button">Scan it</button>
+        <span class="tiny muted">Scans up to 4,000 characters</span>
+      </div>
+      <div class="quick-result" id="q-result">
+        <div class="flex" style="align-items:baseline;gap:12px"><span class="qscore" id="q-score">—</span><span class="small" id="q-grade"></span></div>
+        <div class="qbar"><i id="q-bar" style="width:0"></i></div>
+        <ul class="qlist" id="q-list"></ul>
+        <p class="tiny muted" id="q-more"></p>
+        <a class="btn btn-sm" href="./">Open the full doctor →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow prose" style="padding-top:34px">
+    <h2>The one-minute version</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Pause syntax</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Eleven v4</b></td><td><code>[pause]</code> <code>[short pause]</code> <code>[long pause]</code></td><td>No SSML at all. Also supports inline IPA between slashes.</td></tr>
+          <tr><td><b>Eleven v3</b></td><td><code>[pause]</code> and delivery tags</td><td>No SSML. Audio tags describe the delivery, not just the silence.</td></tr>
+          <tr><td><b>Multilingual v2</b></td><td><code>&lt;break time="0.5s" /&gt;</code></td><td>Break up to 3 seconds. Works in the web app and the API.</td></tr>
+          <tr><td><b>Flash v2.5</b></td><td><code>&lt;break time="0.5s" /&gt;</code></td><td>Same break support, plus weaker text normalisation — check numbers.</td></tr>
+          <tr><td><b>Flash v2 / Turbo v2</b></td><td><code>&lt;break time="0.5s" /&gt;</code></td><td>English only. Also the models that accept <code>&lt;phoneme&gt;</code> tags.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two rules cover most of it. If the model name starts with <em>Eleven</em> (v3, v4), use bracketed audio tags. If it is a v2-family model, use SSML break tags. When you are unsure, punctuation — a period, a dash, an ellipsis — works on every model, just less precisely.</p>
+
+    <h2>Method 1 — Break tags (v2 models)</h2>
+    <p>On Multilingual v2, Flash v2 and Flash v2.5, the break tag is the most consistent pause you can ask for. The model understands the syntax and inserts a natural pause rather than pure silence, so it does not sound like a gap in the file.</p>
+    <div class="out" style="margin:14px 0">Give me one second to think about it. &lt;break time="1.2s" /&gt; Yes, that would work.
+
+&lt;break time="0.9s" /&gt;
+
+And that is the whole trick.</div>
+    <p>What to know before you paste a hundred of them:</p>
+    <ul>
+      <li><b>Maximum three seconds.</b> Beyond that, cut the silence in your editor instead.</li>
+      <li><b>Seconds, not milliseconds.</b> <code>time="500ms"</code> is not the documented form; write <code>0.5s</code>.</li>
+      <li><b>Less is more.</b> ElevenLabs warns that too many breaks in one generation can make the speech accelerate or add noise. Two or three per minute is plenty.</li>
+      <li><b>The voice matters.</b> Voices trained with filler sounds may drop an “uh” into the pause — which is good, if you want human.</li>
+    </ul>
+
+    <h2>Method 2 — Audio tags (Eleven v3 and v4)</h2>
+    <p>v3 and v4 do not process SSML. A break tag pasted into them is either ignored or read out, depending on the model version and how the text is normalised, which is the single most common “my pause is broken” report. Use the audio tags instead:</p>
+    <div class="out" style="margin:14px 0">Most people think a faceless channel fails because the algorithm ignores them. [short pause] It usually fails because the video could have been made by anyone.
+
+[long pause]
+
+Here is the test I use on every script...</div>
+    <p>Audio tags are instructions, not markup, so the exact set grows with each model release. <code>[pause]</code>, <code>[short pause]</code> and <code>[long pause]</code> are the three to remember. Because they are interpreted rather than executed, the same tag can land differently between two voices — check the first generation of any new voice by ear.</p>
+
+    <h2>Method 3 — Punctuation (every model, every language)</h2>
+    <p>Punctuation is the fallback that never disappears. A period creates a sentence break, a comma a short one, and an em dash or an ellipsis a hesitation. It is less exact than a tag, but it is also what makes the delivery sound like a person wrote it.</p>
+    <div class="out" style="margin:14px 0">It&hellip; well, it might work.
+Wait — what&rsquo;s that noise?
+
+That&rsquo;s the thing. Nobody asks the obvious question.</div>
+    <p>The catch: an ellipsis adds hesitation and a nervous tone whether you wanted it or not. Use it for doubt, not as a general-purpose gap.</p>
+
+    <h2>How long should the pause be?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where</th><th>Length</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Inside a sentence, before an aside</td><td>0.2–0.35s</td><td>Reads as a breath, not a break</td></tr>
+          <tr><td>Between sentences in a paragraph</td><td>0.4–0.6s</td><td>Matches normal conversational rhythm</td></tr>
+          <tr><td>Between paragraphs / sections</td><td>0.8–1.2s</td><td>Lets a visual cut land</td></tr>
+          <tr><td>Before a reveal or a turn</td><td>1.2–1.8s</td><td>Builds tension; anything past 2s feels like a mistake</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Where pauses go wrong</h2>
+    <ul>
+      <li><b>A tag after every sentence.</b> The model starts racing to get through them and the audio gets artefacts. Choose the sentence boundaries that matter.</li>
+      <li><b>A tag inside a word or between a number and its unit.</b> Text normalisation runs first; you can end up with “six … dollars”.</li>
+      <li><b>Asking for a five-second silence.</b> Three is the documented maximum. Pad in the edit.</li>
+      <li><b>Fixing the pause but not the sentence.</b> A 40-word sentence with a 0.8s break is still a 40-word sentence with no emphasis. Split it.</li>
+    </ul>
+
+    <div class="note"><b>Do the script first, the pauses second.</b> A pause placed inside a sentence that the model was already misreading just gives the mistake more room. The <a href="./">script doctor</a> writes model-correct pause markers into your corrected script automatically — audio tags for v3/v4, break tags for v2 models — so you can compare both.</div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details><summary>Why is my break tag read out loud?</summary><p>The model does not support SSML. Eleven v3 and v4 ignore SSML entirely. Switch to <code>[pause]</code> style tags, or use a v2 model that supports breaks.</p></details>
+      <details><summary>How long can an ElevenLabs pause be?</summary><p>Up to three seconds with break tags. For longer silence, cut it in the editor.</p></details>
+      <details><summary>Can I use too many pauses?</summary><p>Yes. ElevenLabs documents instability — faster speech, extra noise — with excessive breaks. Aim for two or three per minute.</p></details>
+      <details><summary>Do pause tags cost credits?</summary><p>They are part of the submitted text, so they count toward the character total that your allowance covers.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="ssml-break-generator.html"><b>Break tag generator</b>Add breaks to a script without hand-editing every line.</a>
+      <a href="./"><b>VoiceReady script doctor</b>Scan the script, then copy it with the right pauses.</a>
+      <a href="tts-sound-human.html"><b>Why your AI voice sounds robotic</b>Seven causes, ranked.</a>
+      <a href="script-length.html"><b>Length &amp; cost calculator</b>What the pauses add to your character count.</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/quick.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

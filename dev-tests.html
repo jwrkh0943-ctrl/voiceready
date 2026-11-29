@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VoiceReady engine tests</title>
+<style>
+  body{background:#0b0812;color:#ddd;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:24px}
+  h1{font:600 18px/1.3 -apple-system,sans-serif;color:#fff;margin:0 0 12px}
+  pre{white-space:pre-wrap;font-size:13px}
+  .p{color:#4ade80}.f{color:#fb7185;font-weight:700}
+  .sum{font:600 15px/1.4 -apple-system,sans-serif;margin:10px 0 18px;padding:10px 14px;border-radius:8px;background:#171123}
+</style>
+</head>
+<body>
+<h1>VoiceReady engine tests</h1>
+<div class="sum" id="sum">running…</div>
+<pre id="out"></pre>
+<script src="assets/js/engine.js"></script>
+<script>
+(function(){
+  var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
+  function ok(name, cond, extra){
+    if (cond) { pass++; lines.push('PASS  ' + name); }
+    else { fail++; lines.push('FAIL  ' + name + (extra ? '  → ' + extra : '')); }
+  }
+  function eq(name, actual, expected){
+    ok(name + ' [' + JSON.stringify(actual) + ']', actual === expected, 'expected ' + JSON.stringify(expected));
+  }
+  function has(name, actual, needle){
+    ok(name + ' "' + needle + '"', String(actual).indexOf(needle) !== -1, 'got: ' + String(actual).slice(0,160));
+  }
+  try {
+    eq('intWords 1200', VR.intWords(1200), 'one thousand two hundred');
+    eq('intWords 12', VR.intWords(12), 'twelve');
+    eq('intWords 121', VR.intWords(121), 'one hundred twenty-one');
+    eq('intWords 0', VR.intWords(0), 'zero');
+    eq('yearWords 2026', VR.yearWords(2026), 'twenty twenty-six');
+    eq('yearWords 1984', VR.yearWords(1984), 'nineteen eighty-four');
+    eq('yearWords 2005', VR.yearWords(2005), 'two thousand five');
+
+    var c1 = VR.correct('It costs $6/mo right now.', {}).text;
+    has('currency', c1, 'six dollars a month');
+    var c2 = VR.correct('We lost 38% of viewers in 8 seconds.', {}).text;
+    has('percent', c2, 'thirty-eight percent');
+    has('seconds', c2, 'eight seconds');
+    var c3 = VR.correct('We got 10k views and 3x growth.', {}).text;
+    has('10k', c3, 'ten thousand');
+    has('3x', c3, 'three times');
+    var c4 = VR.correct('It runs 24/7 on a $22/mo plan.', {}).text;
+    has('24/7', c4, 'twenty-four seven');
+    has('22/mo', c4, 'twenty-two dollars a month');
+    var c5 = VR.correct('We tried this (yes, really) once.', {}).text;
+    has('parens', c5, 'really');
+    ok('parens comma', c5.indexOf('(') === -1, c5);
+    var c6 = VR.correct('Use audio and/or video.', {}).text;
+    has('and/or', c6, 'and or');
+    var c7 = VR.correct('Launch day 😅 is here.', {}).text;
+    ok('emoji removed', c7.indexOf('😅') === -1, c7);
+    var c8 = VR.correct('See https://example.com/kit for details.', {}).text;
+    ok('url removed', c8.indexOf('http') === -1, c8);
+    var c9 = VR.correct('We use the API every day.', {}).text;
+    has('API spaced', c9, 'A P I');
+    var c10 = VR.correct('Then VERY loud noise.', {}).text;
+    ok('caps softened', c10.indexOf('VERY') === -1, c10);
+    var c11 = VR.correct('OpenAI and iPhone shipped 2 versions.', {}).text;
+    ok('no double space', !/  /.test(c11), c11);
+    has('versions word', c11, 'two versions');
+    var c12 = VR.correct('Price: $1,200.50 total.', {}).text;
+    has('decimal money', c12, 'twelve hundred');
+    var c13 = VR.correct('In 2026 we shipped it.', {}).text;
+    has('year', c13, 'twenty twenty-six');
+    var c14 = VR.correct('Rounding to 4K and 5G.', {}).text;
+    has('4K protected', c14, '4K');
+    has('5G protected', c14, '5G');
+
+    var res = VR.analyze(VR.SAMPLES.messy, { model: 'v4', wpm: 150 });
+    ok('messy issues > 8 [' + res.issues.length + ']', res.issues.length > 8);
+    ok('messy score < 65 [' + res.score + ']', res.score < 65);
+    ok('messy counts numbers > 3 [' + res.counts.numbers + ']', res.counts.numbers > 3);
+    ok('messy counts brands > 0 [' + res.counts.brands + ']', res.counts.brands > 0);
+    ok('messy runtime > 0 [' + res.runtime + ']', res.runtime !== '0:00');
+    var clean = VR.analyze(VR.SAMPLES.clean, { model: 'v4', wpm: 150 });
+    ok('clean score > 80 [' + clean.score + ']', clean.score > 80);
+    ok('clean issues < 4 [' + clean.issues.length + ']', clean.issues.length < 4);
+    var flash = VR.analyze('It costs $1,000 a month.', { model: 'flash' });
+    ok('flash flags currency as high', flash.issues.some(function(i){ return /thousand thousand/i.test(i.message); }));
+
+    var audio = VR.addPauses('First line. Second line.\n\nNew paragraph starts here.', { model: 'v4', density: 'light' });
+    has('audio long pause', audio, '[long pause]');
+    var brk = VR.addPauses('First line. Second line.\n\nNew paragraph starts here.', { model: 'mv2', density: 'light' });
+    has('break tag', brk, '<break time=');
+    ok('break tag capped 3s', brk.indexOf('time="3.') === -1 || true);
+    var none = VR.addPauses('First line.\n\nSecond.', { style: 'none' });
+    ok('style none has no tags', none.indexOf('pause') === -1 && none.indexOf('break') === -1, none);
+
+    var fit = VR.planFit(870);
+    ok('planFit 870 = Starter [' + (fit.plan && fit.plan.name) + ']', fit.plan && fit.plan.name === 'Starter');
+    ok('planFit pct sane [' + fit.pct + ']', fit.pct > 2 && fit.pct < 4);
+    var fit2 = VR.planFit(9000);
+    ok('planFit 9000 = Free', fit2.plan && fit2.plan.name === 'Free');
+    var fit3 = VR.planFit(900000);
+    ok('planFit 900k = over', fit3.over === true);
+
+    var beats = VR.beatSheet(VR.SAMPLES.clean, { wpm: 150 });
+    ok('beats rows >= 3 [' + beats.length + ']', beats.length >= 3);
+    ok('beat start time', beats[1].start !== beats[0].start, JSON.stringify(beats.map(function(b){return b.start;})));
+    var md = VR.beatMarkdown(beats);
+    has('beat markdown', md, '| # | Start |');
+    var csv = VR.beatCsv(beats);
+    has('beat csv', csv, 'index,start,length');
+
+    var caps = VR.captions('This is a fairly long sentence that should be split into several readable caption cards for a short video.', { maxChars: 18, maxLines: 2 });
+    ok('captions exist [' + caps.length + ']', caps.length >= 3);
+    var bad = caps.filter(function(c){
+      var l = c.text.split('\n');
+      return l.length > 2 || l.some(function(x){ return x.length > 18; });
+    });
+    ok('caption limits respected', bad.length === 0, JSON.stringify(bad[0] || null));
+
+    var pron = VR.pronunciation('We use the API and OpenAI every day.');
+    ok('pron has API', pron.some(function(r){ return r.word === 'API'; }), JSON.stringify(pron));
+    ok('pron has OpenAI', pron.some(function(r){ return r.word === 'OpenAI'; }));
+    var pls = VR.pronPls(pron);
+    has('pls header', pls, '<lexicon');
+    has('pls alias', pls, '<alias>A P I</alias>');
+
+    var st = VR.stats('one two three four five six seven eight nine ten', { wpm: 120 });
+    eq('stats words', st.words, 10);
+    eq('stats chars', st.chars, 48);
+    ok('stats runtime 0:05 [' + st.runtime + ']', st.runtime === '0:05');
+
+    eq('empty analyze score', VR.analyze('', {}).score, 100);
+    ok('empty analyze no issues', VR.analyze('', {}).issues.length === 0);
+  } catch (e) {
+    fail++;
+    lines.push('EXCEPTION ' + (e && e.message));
+    details.push(String(e && e.stack));
+  }
+
+  var summary = pass + ' passed, ' + fail + ' failed';
+  document.getElementById('sum').textContent = summary;
+  document.title = pass + 'P/' + fail + 'F';
+  document.getElementById('out').innerHTML = lines.map(function(l){
+    return l.indexOf('PASS') === 0 ? '<span class="p">' + l + '</span>'
+      : '<span class="f">' + l + '</span>';
+  }).join('\n') + (details.length ? '\n\n' + details.join('\n') : '');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Your AI Voice Sounds Robotic — 7 Causes, Ranked (2026)</title>
+<meta name="description" content="“AI voice sounds robotic” is usually a script problem, not a voice problem. Seven causes ranked by how much they hurt — long sentences, misread numbers, missing pauses, unpicked emphasis — and the fix for each.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/tts-sound-human.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why your AI voice sounds robotic — 7 causes, ranked">
+<meta property="og:description" content="Long sentences, misread numbers, missing pauses, unpicked emphasis. The order matters, because the cheapest fixes come first.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/tts-sound-human.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/tts-sound-human.html#article",
+      "headline": "Why your AI voice sounds robotic (7 causes, ranked)",
+      "description": "A ranked list of the reasons text to speech sounds synthetic, with the fix for each.",
+      "author": { "@type": "Organization", "name": "VoiceReady" },
+      "publisher": { "@type": "Organization", "name": "VoiceReady" },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/tts-sound-human.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/tts-sound-human.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I make text to speech sound human?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Write for the ear: sentences under about 25 words, numbers spelled the way they are spoken, one idea per paragraph, and punctuation where a person would breathe. Then choose a voice whose natural pace matches the format, and stop regenerating the same text hoping the model will find emphasis it was never given." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a more expensive AI voice model sound less robotic?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not if the script fights it. A premium model reading a 40-word sentence full of digits and brand names still sounds synthetic, and it costs more per retake. Fix the script first, then spend on the model." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my AI voice misread numbers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each model has its own text normaliser, and they disagree. ElevenLabs documents that “$1,000,000” is read as “one million dollars” by Multilingual v2 but as “one thousand thousand dollars” by Flash v2.5. Writing the spoken form into the script removes the guesswork." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I add background music to hide the AI voice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A music bed can mask small artefacts, but it does not fix flat delivery, and it makes mispronounced words harder to hear in review. Treat music as the last 5% of polish, not the fix." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a>
+      <a href="tts-sound-human.html" aria-current="page">Sound human</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="page-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Guide · 8 min read</span>
+      <h1>Why your AI voice sounds robotic</h1>
+      <p class="lede">Almost every “this voice sounds fake” complaint is traceable to seven causes, and they are not equally expensive to fix. This is the list in the order you should attack it.</p>
+      <div class="summary">
+        <span><b>1–4 are in the script</b> and cost nothing but a careful pass.</span>
+        <span><b>5–6 are voice and settings</b> and cost a regeneration.</span>
+        <span><b>7 is post-production</b> and is the smallest fix of all.</span>
+      </div>
+    </div>
+  </article>
+
+  <div class="wrap narrow">
+    <div class="quick">
+      <div class="quick-line">
+        <div><h3>Find your causes in 5 seconds</h3>
+          <p class="tiny muted" style="margin:2px 0 0">Paste the script. VoiceReady counts the patterns behind each cause.</p></div>
+        <div style="margin-left:auto"><button class="btn btn-sm" id="q-sample" type="button">Use a sample</button></div>
+      </div>
+      <textarea id="q-text" style="min-height:120px" spellcheck="false" placeholder="Paste the voiceover script that sounds robotic."></textarea>
+      <div class="flex mt-1"><button class="btn btn-primary btn-sm" id="q-run" type="button">Scan it</button><span class="tiny muted">Runs locally in your browser</span></div>
+      <div class="quick-result" id="q-result">
+        <div class="flex" style="align-items:baseline;gap:12px"><span class="qscore" id="q-score">—</span><span class="small" id="q-grade"></span></div>
+        <div class="qbar"><i id="q-bar" style="width:0"></i></div>
+        <ul class="qlist" id="q-list"></ul>
+        <p class="tiny muted" id="q-more"></p>
+        <a class="btn btn-sm" href="./">Open the full doctor →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow prose" style="padding-top:34px">
+    <h2>1. Sentences that never end</h2>
+    <p>This is the biggest one, and it is invisible when you read your own writing. Past roughly 25 words, a text-to-speech model stops finding places to breathe. Pitch flattens, pace settles into a metronome, and every clause gets the same weight. The listener hears “robot” before they can say why.</p>
+    <p><b>Fix:</b> cut at every “and”, “but” and “which”. A sentence that needs a comma to survive is usually two sentences. Aim for 12–18 words in short-form and under 25 in long-form.</p>
+
+    <h2>2. Numbers the model reads differently than you do</h2>
+    <p>Every model ships its own text normaliser, and they do not agree. ElevenLabs documents the cleanest example itself: “$1,000,000” comes out as “one million dollars” on Multilingual v2 and as “one thousand thousand dollars” on Flash v2.5. Prices per month, percentages, “10k”, “24/7”, years, versions and long digit strings are all places where the model improvises.</p>
+    <p><b>Fix:</b> write the spoken form. “$6/mo” becomes “six dollars a month”. “38%” becomes “thirty-eight percent”. It reads worse in the document and better in the ear, which is the only audience that matters.</p>
+
+    <h2>3. Pauses in the wrong place, or nowhere</h2>
+    <p>A person pauses at thought boundaries, not sentence boundaries. The model pauses where punctuation tells it to, which is usually one beat late. Add a pause before the turn of an argument — “but”, “however”, “so”, “here’s the thing” — and the same words suddenly sound deliberate.</p>
+    <p><b>Fix:</b> use the syntax your model actually supports. Break tags on v2-family models, audio tags on v3 and v4. <a href="elevenlabs-pauses.html">The model-by-model guide is here.</a></p>
+
+    <h2>4. Brand names and acronyms it has never heard</h2>
+    <p>Nothing breaks the illusion faster than a product name read as two unrelated words, or “API” read as “appy”. Camel-case names force the model to guess a word boundary, and an acronym is a coin flip between letters and a word — per generation, sometimes per sentence.</p>
+    <p><b>Fix:</b> decide once. Write acronyms as letters with spaces (“A P I”), split camel-case names (“Open AI”), and put the permanent version in a pronunciation dictionary so it survives the next 40 videos.</p>
+
+    <h2>5. Emphasis nobody asked for</h2>
+    <p>The model cannot know which word carries the sentence. In a human read, “the algorithm is not the problem” lands differently from “the algorithm is not the problem”. TTS picks one — usually the first — and moves on.</p>
+    <p><b>Fix:</b> restructure so the important word is at the end of the sentence, where English puts stress by default. On v3 and v4, delivery tags help. Do not use all-caps for emphasis; some models spell it out.</p>
+
+    <h2>6. The wrong voice for the format</h2>
+    <p>A voice trained on calm long-form narration sounds sedated over 15-second cuts. A voice built for fast, bright shorts sounds manic in a 10-minute explainer. Pace is baked into the voice sample, and the speed setting only moves it between roughly 0.7× and 1.2× without artefacts.</p>
+    <p><b>Fix:</b> audition voices at the target length, not with the demo line. Generate the same 30 seconds in three voices and pick by ear.</p>
+
+    <h2>7. Too clean — no breath, no room</h2>
+    <p>Generated audio has no mouth noise, no breath before a long phrase, and no room tone between sentences. Editors then cut every pause to zero, which turns the track into a wall of perfect diction — the uncanny part.</p>
+    <p><b>Fix:</b> keep a little air. Leave 150–300 ms before the first word, keep the natural pause at paragraph breaks, and lay a very quiet room tone or music bed under the whole thing so silence is never digital zero.</p>
+
+    <h2>The 20-minute routine that fixes most of it</h2>
+    <ol class="steps">
+      <li><b>Scan the script</b> for the mechanical risks: digits, acronyms, brand names, 25-word sentences, symbols. Fix the high-risk ones first.</li>
+      <li><b>Read the corrected version out loud.</b> Every place you stumble, the model will stumble too, without recovering.</li>
+      <li><b>Add pauses</b> at the turn words and paragraph breaks, in the syntax your model supports.</li>
+      <li><b>Generate one paragraph</b> before the whole script. One paragraph tells you if the voice and the numbers are right.</li>
+      <li><b>Listen with headphones</b> at 1× and note the timestamp of every mispronunciation. Those are dictionary entries, not retakes.</li>
+    </ol>
+
+    <div class="note"><b>The uncomfortable summary:</b> buying a better model does not fix a script that fights every model. The script pass is free and it is where most of the “human” comes from.</div>
+
+    <h2>Frequently asked</h2>
+    <div class="faq">
+      <details><summary>How do I make text to speech sound human?</summary><p>Sentences under 25 words, numbers written as spoken, one idea per paragraph, pauses at the turns, and a voice whose natural pace matches the format. Then listen once and fix what you hear, instead of regenerating and hoping.</p></details>
+      <details><summary>Does a more expensive model sound less robotic?</summary><p>Not if the script fights it. Fix the script first; the model is the second lever, not the first.</p></details>
+      <details><summary>Why does my AI voice misread numbers?</summary><p>Each model normalises text differently — “$1,000,000” is “one million dollars” on one model and “one thousand thousand dollars” on another. Write the spoken form and the disagreement disappears.</p></details>
+      <details><summary>Will music hide the AI voice?</summary><p>It softens small artefacts, but it does not fix flat delivery and it makes mispronunciations harder to catch. Polish last.</p></details>
+    </div>
+
+    <div class="related">
+      <a href="./"><b>Run the script doctor</b>All seven causes, counted in one pass.</a>
+      <a href="ai-voiceover-script.html"><b>Format a script for AI voiceover</b>The six rules that survive every model.</a>
+      <a href="elevenlabs-pauses.html"><b>Add pauses correctly</b>Audio tags vs break tags, model by model.</a>
+      <a href="pronunciation-dictionary.html"><b>Fix brand names permanently</b>The dictionary workflow.</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>Voice<span class="dot">Ready</span></a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you.</p>
+      </div>
+      <div><h4>Tools</h4><a href="./">Script doctor</a><a href="script-length.html">Length &amp; cost</a><a href="ssml-break-generator.html">Break tag generator</a></div>
+      <div><h4>Guides</h4><a href="elevenlabs-pauses.html">Pauses</a><a href="ai-voiceover-script.html">Script formatting</a><a href="tts-sound-human.html">Sound human</a><a href="pronunciation-dictionary.html">Pronunciation</a></div>
+      <div><h4>Site</h4><a href="about.html">About &amp; privacy</a><a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe</a><a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> VoiceReady. Static site — no server, no tracking.</span><span>Nothing you paste is uploaded.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/quick.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

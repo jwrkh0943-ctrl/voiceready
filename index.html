@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoiceReady — Free TTS Script Doctor for AI Voiceovers (2026)</title>
+<meta name="description" content="Paste your script and hear the problems before your viewers do. VoiceReady finds the numbers, acronyms, brand names and long sentences that make AI voices sound robotic, then gives you a corrected script with pauses, runtime, ElevenLabs credit cost and the plan that covers it. Free, nothing leaves your browser.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/voiceready/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08060E">
+<meta name="author" content="VoiceReady">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoiceReady">
+<meta property="og:title" content="VoiceReady — the TTS script doctor">
+<meta property="og:description" content="Catch the numbers, acronyms and long sentences that make an AI voice sound robotic — then get a corrected script, pause markers, runtime and the ElevenLabs plan that covers it. Free and 100% in your browser.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/voiceready/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VoiceReady — catch TTS problems before your voice does">
+<meta name="twitter:description" content="Free script doctor for AI voiceovers: risk scan, corrected copy, pause tags, runtime, credits and plan fit.">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/#app",
+      "name": "VoiceReady",
+      "url": "https://jwrkh0943-ctrl.github.io/voiceready/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free in-browser TTS script doctor. Scans an AI voiceover script for numbers, acronyms, brand names, long sentences and symbols that text-to-speech mispronounces, returns a corrected script with pause markers, and calculates runtime, ElevenLabs credits and the cheapest plan that covers it.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "TTS risk scan for numbers, acronyms, brand names, long sentences and symbols",
+        "One-click corrected script with spoken numbers and expanded abbreviations",
+        "Model-aware pause markers: audio tags for Eleven v3/v4, break tags for v2 models",
+        "Runtime, character count and ElevenLabs credit estimate",
+        "Cheapest-plan check with monthly usage percentage",
+        "Beat sheet export as Markdown or CSV",
+        "Caption cards in 2 lines × 18 characters with timings",
+        "Pronunciation dictionary export (CSV and PLS)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jwrkh0943-ctrl.github.io/voiceready/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my AI voice sound robotic even with a good voice model?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most robotic-sounding AI voiceovers fail on the script, not the voice. Numbers written as digits, acronyms the model reads letter by letter, brand names it has never heard, and sentences longer than about 25 words all push the model into a flat, even delivery with no breath. Fixing those before you generate is free; regenerating after you notice is not." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does VoiceReady upload my script anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The site is static HTML and JavaScript. Your script is read and processed inside your browser tab, nothing is sent to a server, and there are no analytics, cookies or accounts. Closing the tab removes it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many ElevenLabs credits does my script use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Text to Speech on the ElevenLabs web app bills about one credit per character, spaces included, for every model. With the API, Flash and Turbo models bill 0.5 credits per character. VoiceReady shows the character count of your script, the credit cost and the smallest plan whose monthly allowance covers it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use break tags or audio tags for pauses?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the model. Multilingual v2, Flash v2 and Flash v2.5 support SSML break tags such as a break of 0.5 seconds and handle pauses up to 3 seconds. Eleven v3 and Eleven v4 do not support SSML at all; they use bracketed audio tags such as [pause], [short pause] and [long pause]. VoiceReady writes the right format for the model you pick." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the ready score a guarantee?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is a heuristic that counts the risk patterns known to break text-to-speech, weighted by how badly each one fails. Two voices can read the same clean script differently, so treat the score as a checklist that gets you into the right neighbourhood, then listen once before publishing." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is VoiceReady really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool runs entirely in your browser, so there is no server to pay for. Some links to voice tools and creator kits are affiliate links, which may earn a small commission at no extra cost to you." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="VoiceReady home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg>
+      </span>
+      Voice<span class="dot">Ready</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">Script doctor</a>
+      <a href="script-length.html">Length &amp; cost</a>
+      <a href="elevenlabs-pauses.html">Pauses</a>
+      <a href="tts-sound-human.html">Sound human</a>
+      <a href="about.html">About</a>
+      <a class="nav-cta" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">Try ElevenLabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="pulse"></span>Free · no sign-up · runs in your browser</span>
+      <h1>Paste your script. <em>Hear the problems</em> before your viewers do.</h1>
+      <p class="lede">VoiceReady is the check between your draft and the voice tool. It finds the numbers, acronyms, brand names and marathon sentences that make an AI voice sound synthetic — then hands back a corrected script with pauses, a runtime, a credit estimate and the ElevenLabs plan that actually covers it.</p>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Runtime in seconds</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><path d="M4 19h16" stroke-linecap="round"/><path d="M8 15l3-4 3 2 4-6"/></svg>Plan fit, not guesswork</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="wrap">
+      <div class="tool-grid">
+        <!-- editor -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="card-title" style="margin:0">
+              <span class="step">1</span>
+              <h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">Your script</h2>
+            </div>
+            <div class="flex" style="margin-left:auto">
+              <button class="btn btn-sm" id="sample-messy" type="button">Load a messy sample</button>
+              <button class="btn btn-sm btn-ghost" id="clear-script" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <label class="field" for="script">Paste the script you are about to generate</label>
+            <textarea id="script" spellcheck="false" placeholder="Paste your script here. Blank lines become paragraph beats, so keep one every 2–4 sentences."></textarea>
+            <div class="controls">
+              <div>
+                <label class="field" for="model">Voice model</label>
+                <select id="model">
+                  <option value="v4">Eleven v4</option>
+                  <option value="v3">Eleven v3</option>
+                  <option value="mv2">Multilingual v2</option>
+                  <option value="flash">Flash v2.5</option>
+                </select>
+              </div>
+              <div>
+                <label class="field" for="format">Format</label>
+                <select id="format">
+                  <option value="long">Long-form</option>
+                  <option value="short">Short (under 60s)</option>
+                  <option value="podcast">Podcast / narration</option>
+                </select>
+              </div>
+              <div class="wide">
+                <label class="field" for="wpm">Speaking pace — <span id="wpm-out">150 wpm</span></label>
+                <input type="range" id="wpm" min="120" max="180" step="1" value="150">
+                <div class="range-row"><span>120 · slow</span><span>180 · fast</span></div>
+              </div>
+            </div>
+            <p class="tiny muted" style="margin:12px 0 0">Press <span class="kbd">⌘/Ctrl</span> + <span class="kbd">Enter</span> to rescan. The scan updates as you type.</p>
+          </div>
+        </div>
+
+        <!-- results -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="card-title" style="margin:0">
+              <span class="step">2</span>
+              <h2 style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase">Readiness</h2>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="score-wrap">
+              <div class="score-ring" id="score-ring" role="img" aria-label="Ready score">
+                <div class="score-num"><span id="score-val">—</span><small>ready score</small></div>
+              </div>
+              <div class="score-copy">
+                <div class="grade" id="grade-title">Waiting for a script</div>
+                <p id="grade-note">Paste a script or load the sample to see where the voice will stumble.</p>
+              </div>
+            </div>
+
+            <div class="counters">
+              <div class="counter" id="c-numbers"><b>0</b><span>Numbers</span></div>
+              <div class="counter" id="c-acronyms"><b>0</b><span>Acronyms</span></div>
+              <div class="counter" id="c-brands"><b>0</b><span>Brand names</span></div>
+              <div class="counter" id="c-sentences"><b>0</b><span>Long sentences</span></div>
+              <div class="counter" id="c-punctuation"><b>0</b><span>Punctuation</span></div>
+              <div class="counter" id="c-symbols"><b>0</b><span>Symbols</span></div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><b id="stat-chars">0</b><span>characters</span></div>
+              <div class="stat"><b id="stat-words">0</b><span>words</span></div>
+              <div class="stat"><b id="stat-time">0:00</b><span>runtime</span></div>
+              <div class="stat"><b id="stat-credits">0</b><span id="stat-credits-sub">credits</span></div>
+            </div>
+
+            <div class="plan" id="plan-box">
+              <div class="plan-top"><span class="plan-name">Which plan covers it?</span></div>
+              <p>Paste a script and VoiceReady tells you the cheapest ElevenLabs plan that covers one video this length.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- tabs -->
+      <div class="tabs" role="tablist" aria-label="Script outputs">
+        <button class="tab" id="tab-issues" role="tab" aria-selected="true" aria-controls="panel-issues">Issues <span class="badge" id="issue-badge"></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-fixed">Corrected script</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-beats">Beat sheet</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-captions">Caption cards</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-pron">Pronunciation</button>
+      </div>
+
+      <section class="tabpanel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues">
+        <div class="between" style="margin-bottom:14px">
+          <p class="small muted" style="margin:0">Every finding, with the reason and the spoken form to use instead. High-risk items are what listeners hear as “AI”.</p>
+          <button class="btn btn-sm" id="copy-issues" type="button">Copy issue list</button>
+        </div>
+        <div id="issues-list"></div>
+        <div class="empty" id="issues-empty" hidden></div>
+      </section>
+
+      <section class="tabpanel" id="panel-fixed" role="tabpanel" aria-labelledby="tab-fixed" hidden>
+        <div class="toolbar">
+          <div style="width:170px">
+            <label class="field" for="pause-style">Pause markers</label>
+            <select id="pause-style">
+              <option value="auto">Auto for the model</option>
+              <option value="audio">Audio tags [pause]</option>
+              <option value="break">&lt;break&gt; tags</option>
+              <option value="punctuation">Punctuation only</option>
+              <option value="none">No pauses</option>
+            </select>
+          </div>
+          <div style="width:150px">
+            <label class="field" for="pause-density">Density</label>
+            <select id="pause-density">
+              <option value="light">Light — paragraphs</option>
+              <option value="medium">Medium — + turn words</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="copy-fixed" type="button">Copy corrected script</button>
+            <button class="btn btn-sm" id="download-fixed" type="button">Download .txt</button>
+          </div>
+        </div>
+        <p class="tiny muted" id="fixed-note" style="margin:0 0 10px"></p>
+        <div class="out" id="fixed-out"><span class="muted">The corrected copy appears here.</span></div>
+        <p class="tiny muted mt-1">Numbers are written the way they are spoken (“$6/mo” → “six dollars a month”), abbreviations expanded, symbols removed, and pauses inserted where a human would breathe. Read it once out loud: anything that sounds wrong to you will sound wrong in the voice.</p>
+      </section>
+
+      <section class="tabpanel" id="panel-beats" role="tabpanel" aria-labelledby="tab-beats" hidden>
+        <div class="between" style="margin-bottom:12px">
+          <p class="small muted" style="margin:0" id="beats-summary"></p>
+          <div class="flex">
+            <button class="btn btn-sm" id="copy-beats" type="button">Copy as Markdown</button>
+            <button class="btn btn-sm" id="download-beats" type="button">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">#</th><th>Start</th><th>Length</th><th class="num">Words</th><th class="num">Visual changes</th><th>Opening words</th></tr></thead>
+            <tbody id="beats-body"><tr><td colspan="6" class="muted">No script yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="tiny muted mt-1">One row per paragraph. “Visual changes” assumes a new shot or movement at least every four seconds — the rule most retention edits follow.</p>
+      </section>
+
+      <section class="tabpanel" id="panel-captions" role="tabpanel" aria-labelledby="tab-captions" hidden>
+        <div class="between" style="margin-bottom:12px">
+          <p class="small muted" style="margin:0" id="captions-summary"></p>
+          <button class="btn btn-sm" id="copy-captions" type="button">Copy all cards</button>
+        </div>
+        <div class="cards" id="captions-list"><div class="empty">No script yet.</div></div>
+      </section>
+
+      <section class="tabpanel" id="panel-pron" role="tabpanel" aria-labelledby="tab-pron" hidden>
+        <div class="between" style="margin-bottom:12px">
+          <p class="small muted" style="margin:0" id="pron-summary"></p>
+          <div class="flex">
+            <button class="btn btn-sm" id="copy-pron-csv" type="button">Copy CSV</button>
+            <button class="btn btn-sm" id="copy-pron-pls" type="button">Copy PLS dictionary</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Word</th><th>Why the model has to guess</th><th>Say it like</th></tr></thead>
+            <tbody id="pron-body"><tr><td colspan="3" class="muted">No risky words found.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="tiny muted mt-1">The CSV goes into your notes. The PLS file is the lexicon format ElevenLabs pronunciation dictionaries accept (upload it in a Studio project or use it with the API). Aliases are the safe starting point; replace an alias with IPA or CMU phonemes when you know the exact sound. Dictionaries are case-sensitive and the first match wins.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- affiliate -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-card">
+        <h2>When the script is clean, the voice plan is the next decision</h2>
+        <p>VoiceReady already told you which plan covers this script. ElevenLabs is the tool most of these scripts end up in — Free gives you 10,000 credits a month, Starter adds the commercial licence that client work needs, and Creator is the usual landing spot once you publish weekly.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://try.elevenlabs.io/t0wwjabuaaqx" target="_blank" rel="sponsored noopener">See ElevenLabs plans →</a>
+          <a class="btn" href="script-length.html">Run the cost math first</a>
+        </div>
+        <p class="disclosure mt-2" style="margin-bottom:0">Affiliate link: if you subscribe through it, VoiceReady may earn a commission at no extra cost to you. It never changes what the tool tells you about plan fit.</p>
+      </div>
+
+      <div class="kits">
+        <div class="kit">
+          <span class="kit-tag">$24 · new</span>
+          <h3>The Faceless AI Production OS</h3>
+          <p>The system that stops these problems before they exist: a voice SOP, prompt library and the full beat-sheet workflow.</p>
+          <ul>
+            <li>Voice SOP (file 04): script → beat sheet → generation → QC</li>
+            <li>45 ready prompts for scripts, titles and re-renders</li>
+            <li>Beat sheet and caption templates</li>
+          </ul>
+          <div class="actions"><a class="btn btn-primary btn-sm" href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Get the OS →</a><span class="tiny muted">Gumroad</span></div>
+        </div>
+        <div class="kit">
+          <span class="kit-tag">$15</span>
+          <h3>60-Second Viral Shorts Kit</h3>
+          <p>For the short-form half of the job: hooks, captions and safe-zone guides that survive the app's interface.</p>
+          <ul>
+            <li>120 hooks and 30 caption / CTA templates</li>
+            <li>Safe-zone PNGs for Shorts, Reels, TikTok</li>
+            <li>Hook test tracker and a 7-day plan</li>
+          </ul>
+          <div class="actions"><a class="btn btn-sm" href="https://7118239603124.gumroad.com/l/shortsafe-kit" target="_blank" rel="noopener">Get the kit →</a><span class="tiny muted">Gumroad</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- explainer -->
+  <section class="wrap" style="padding:26px 20px 0">
+    <div class="narrow prose">
+      <h2>What VoiceReady actually checks</h2>
+      <p>Text-to-speech is very good at saying words and very bad at reading a script the way a person would. The failures are predictable, and almost all of them are visible before you spend a credit.</p>
+
+      <h3>1. Numbers and units</h3>
+      <p>Every model has a text normaliser, and none of them agree. The same “$1,000,000” can be read as “one million dollars” by one model and “one thousand thousand dollars” by another. Prices per month, percentages, “10k”, “24/7”, ordinals and long digit strings are all coin flips. The fix is to write the spoken form into the script.</p>
+
+      <h3>2. Acronyms and capital letters</h3>
+      <p>“API” is either “ay-pee-eye” or “appy”, and the model decides per generation. All-caps words for emphasis (“VERY”) can be spelled out letter by letter. Decide once, in the script.</p>
+
+      <h3>3. Brand and product names</h3>
+      <p>Camel-case names — iPhone, OpenAI, YouTube — force the model to guess the word boundary. Sometimes it works, sometimes you get “you tube”. These belong in a pronunciation dictionary, and the dictionary only fixes what you remembered to add.</p>
+
+      <h3>4. Sentence length</h3>
+      <p>Past roughly 25 words the model stops finding places to breathe. It keeps the same pitch and pace, and the listener notices something is off before they can name it. Two sentences beat one long one, every time.</p>
+
+      <h3>5. Punctuation and symbols</h3>
+      <p>Parentheses, slashes, semicolons and emoji are either silent or spoken (“slash”, “at”, “hash”). A URL in a script costs ten seconds of the model spelling it out. Pauses are punctuation, so the punctuation has to be honest.</p>
+
+      <div class="note mt-3"><b>The score is a checklist, not a certificate.</b> Two voices can read the same clean script differently. VoiceReady gets you into the right neighbourhood in seconds; one listen before publishing is still yours to do.</div>
+    </div>
+
+    <div class="narrow faq" style="margin-top:34px">
+      <h2>Questions people ask before the first generate</h2>
+      <details>
+        <summary>Why does my AI voice sound robotic even with a good model?</summary>
+        <p>Usually the script, not the voice. Digits, acronyms, unknown brand names and sentences over about 25 words push the model into a flat, even delivery with no breath. Fixing those before you generate is free; regenerating after you notice is not.</p>
+      </details>
+      <details>
+        <summary>Does VoiceReady upload my script anywhere?</summary>
+        <p>No. The site is static HTML and JavaScript. Your script is processed inside your browser tab, nothing is sent to a server, and there are no analytics, cookies or accounts.</p>
+      </details>
+      <details>
+        <summary>How many ElevenLabs credits does my script use?</summary>
+        <p>Text to Speech on the web app bills about one credit per character, spaces included. With the API, Flash and Turbo bill 0.5 credits per character. The tool shows the character count, the credit cost and the smallest plan that covers it.</p>
+      </details>
+      <details>
+        <summary>Break tags or audio tags?</summary>
+        <p>Multilingual v2, Flash v2 and Flash v2.5 support SSML <code>&lt;break time="0.5s" /&gt;</code> pauses up to 3 seconds. Eleven v3 and v4 do not support SSML; they use bracketed tags like <code>[pause]</code>, <code>[short pause]</code> and <code>[long pause]</code>. The tool writes the right one for the model you pick.</p>
+      </details>
+      <details>
+        <summary>Is the ready score a guarantee?</summary>
+        <p>No. It is a heuristic weighted by how badly each pattern fails. Treat it as a checklist that gets you close, then listen once before publishing.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. Everything runs in your browser, so there is no server bill to pass on. Some links to voice tools and kits are affiliate links, which may earn a commission at no extra cost to you.</p>
+      </details>
+    </div>
+
+    <div class="narrow">
+      <div class="related">
+        <a href="elevenlabs-pauses.html"><b>How to add pauses in ElevenLabs</b>Break tags vs audio tags vs punctuation, model by model.</a>
+        <a href="tts-sound-human.html"><b>Why your AI voice sounds robotic</b>Seven causes, ranked by how much they hurt.</a>
+        <a href="ai-voiceover-script.html"><b>How to format a script for AI voiceover</b>The six rules that survive every model.</a>
+        <a href="script-length.html"><b>Script length &amp; cost calculator</b>Words → runtime → credits → the plan you actually need.</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:10px">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2.2l1.6-5 2.4 10 2.2-7 1.8 4h2.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.6" fill="#fff"/></svg></span>
+          Voice<span class="dot">Ready</span>
+        </a>
+        <p class="small" style="max-width:34ch">The check between your script and the voice tool. Free, 100% in your browser, no account.</p>
+        <p class="disclosure">Affiliate disclosure: links to ElevenLabs and Gumroad may earn a commission at no extra cost to you. Prices checked November 2026.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <a href="./">Script doctor</a>
+        <a href="script-length.html">Length &amp; cost calculator</a>
+        <a href="ssml-break-generator.html">Break tag generator</a>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <a href="elevenlabs-pauses.html">Pauses in ElevenLabs</a>
+        <a href="ai-voiceover-script.html">Script formatting</a>
+        <a href="tts-sound-human.html">Sound human</a>
+        <a href="pronunciation-dictionary.html">Pronunciation dictionary</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="about.html">About &amp; privacy</a>
+        <a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe (Shorts)</a>
+        <a href="https://jwrkh0943ctrl.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> VoiceReady. Built as a static site — no server, no tracking.</span>
+      <span>Nothing you paste is uploaded. Ever.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
