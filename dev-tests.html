@@ -76,6 +76,9 @@
     has('4K protected', c14, '4K');
     has('5G protected', c14, '5G');
 
+    var c20 = VR.correct('Get the kit, link: https://example.com/kit', {}).text;
+    ok('dangling link label cleaned [' + c20 + ']', c20.indexOf('link:') === -1);
+
     var c18 = VR.correct('We use Flash v2.5 now.', {}).text;
     has('version number', c18, 'version two point five');
     ok('no orphan digit', c18.indexOf('v2.five') === -1, c18);
