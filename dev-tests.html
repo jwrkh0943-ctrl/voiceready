@@ -17,7 +17,7 @@
 <h1>VoiceReady engine tests</h1>
 <div class="sum" id="sum">running…</div>
 <pre id="out"></pre>
-<script src="assets/js/engine.js?v=8"></script>
+<script src="assets/js/engine.js?v=11"></script>
 <script>
 (function(){
   var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
@@ -141,6 +141,8 @@
     var pron = VR.pronunciation('We use the API and OpenAI every day.');
     ok('pron has API', pron.some(function(r){ return r.word === 'API'; }), JSON.stringify(pron));
     ok('pron has OpenAI', pron.some(function(r){ return r.word === 'OpenAI'; }));
+    var ip = VR.pronunciation('We shot it on an iPhone.');
+    ok('iPhone says eye phone [' + (ip[0] && ip[0].say) + ']', ip.length && ip[0].say === 'eye phone');
     var pls = VR.pronPls(pron);
     has('pls header', pls, '<lexicon');
     has('pls alias', pls, '<alias>A P I</alias>');
