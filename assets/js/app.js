@@ -3,6 +3,8 @@
   'use strict';
   var VR = window.VR;
   var $ = function (id) { return document.getElementById(id); };
+  /* Bind only when the element exists, so one missing id never stops init. */
+  var on = function (id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); };
   var ELEVEN = 'https://try.elevenlabs.io/t0wwjabuaaqx';
 
   var state = { text: '', model: 'v4', wpm: 150, format: 'long', result: null };
@@ -279,7 +281,7 @@
       debounce = setTimeout(render, 220);
     });
 
-    $('model').addEventListener('change', function () {
+    on('model', 'change', function () {
       state.model = this.value;
       /* pause style follows the model unless the user picked one */
       var auto = VR.MODELS[state.model].pause === 'audio' ? 'audio' : 'break';
@@ -288,13 +290,13 @@
       render();
     });
 
-    $('wpm').addEventListener('input', function () {
+    on('wpm', 'input', function () {
       state.wpm = +this.value;
       $('wpm-out').textContent = this.value + ' wpm';
       render();
     });
 
-    $('format').addEventListener('change', function () {
+    on('format', 'change', function () {
       state.format = this.value;
       var map = { short: 172, long: 150, podcast: 140 };
       var w = map[state.format] || 150;
@@ -304,28 +306,28 @@
       render();
     });
 
-    $('pause-style').addEventListener('change', function () { renderFixed(state.result, state.text); });
-    $('pause-density').addEventListener('change', function () { renderFixed(state.result, state.text); });
+    on('pause-style', 'change', function () { renderFixed(state.result, state.text); });
+    on('pause-density', 'change', function () { renderFixed(state.result, state.text); });
 
-    $('sample-messy').addEventListener('click', function () {
+    on('sample-messy', 'click', function () {
       script.value = VR.SAMPLES.messy; render(); script.focus();
     });
-    $('sample-clean').addEventListener('click', function () {
+    on('sample-clean', 'click', function () {
       script.value = VR.SAMPLES.clean; render(); script.focus();
     });
-    $('clear-script').addEventListener('click', function () {
+    on('clear-script', 'click', function () {
       script.value = ''; render(); script.focus();
     });
 
-    $('copy-fixed').addEventListener('click', function () {
+    on('copy-fixed', 'click', function () {
       if (!state.text.trim()) return toast('Nothing to copy yet');
       copy(correctedText().out, 'Corrected script copied');
     });
-    $('download-fixed').addEventListener('click', function () {
+    on('download-fixed', 'click', function () {
       if (!state.text.trim()) return toast('Nothing to download yet');
       download('voiceready-script.txt', correctedText().out);
     });
-    $('copy-issues').addEventListener('click', function () {
+    on('copy-issues', 'click', function () {
       if (!state.result || !state.result.issues.length) return toast('No issues to copy');
       var lines = ['VoiceReady — ' + state.result.issues.length + ' issues (score ' + state.result.score + '/100)', ''];
       state.result.issues.forEach(function (i, n) {
@@ -335,27 +337,27 @@
       });
       copy(lines.join('\n'), 'Issue list copied');
     });
-    $('copy-beats').addEventListener('click', function () {
+    on('copy-beats', 'click', function () {
       var rows = VR.beatSheet(state.text, { wpm: state.wpm });
       if (!rows.length) return toast('No script yet');
       copy(VR.beatMarkdown(rows), 'Beat sheet copied as Markdown');
     });
-    $('download-beats').addEventListener('click', function () {
+    on('download-beats', 'click', function () {
       var rows = VR.beatSheet(state.text, { wpm: state.wpm });
       if (!rows.length) return toast('No script yet');
       download('beat-sheet.csv', VR.beatCsv(rows), 'text/csv;charset=utf-8');
     });
-    $('copy-captions').addEventListener('click', function () {
+    on('copy-captions', 'click', function () {
       var cards = VR.captions(state.text, { wpm: state.wpm });
       if (!cards.length) return toast('No script yet');
       copy(VR.captionsText(cards), 'Caption cards copied');
     });
-    $('copy-pron-csv').addEventListener('click', function () {
+    on('copy-pron-csv', 'click', function () {
       var rows = VR.pronunciation(state.text);
       if (!rows.length) return toast('No risky words found');
       copy(VR.pronCsv(rows), 'Pronunciation CSV copied');
     });
-    $('copy-pron-pls').addEventListener('click', function () {
+    on('copy-pron-pls', 'click', function () {
       var rows = VR.pronunciation(state.text);
       if (!rows.length) return toast('No risky words found');
       copy(VR.pronPls(rows), 'PLS dictionary copied');
