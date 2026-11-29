@@ -453,7 +453,7 @@
    * Corrections
    * ------------------------------------------------------------------ */
   function currencySpoken(raw) {
-    var m = raw.match(/^\$\s?([\d,]*\.?\d+)\s?([kKmMbB])?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?$/);
+    var m = raw.match(/^\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?$/);
     if (!m) return null;
     var n = num(m[1]), mult = 1;
     if (m[2]) mult = ({ k: 1e3, m: 1e6, b: 1e9 })[m[2].toLowerCase()];
@@ -491,13 +491,15 @@
     var changes = [];
     function note(from, to) { changes.push({ from: from, to: to }); }
 
-    /* protect tokens we must not touch */
-    var stash = [];
-    PROTECT.forEach(function (tok) {
+    /* Protect tokens we must not touch. Markers use private-use letters only,
+       so the number and capital-letter passes cannot rewrite them. */
+    var stash = {};
+    PROTECT.forEach(function (tok, i) {
+      var key = String.fromCharCode(65 + (i % 26));
       var re = new RegExp('(^|[^A-Za-z0-9])(' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z0-9])', 'g');
       out = out.replace(re, function (m, pre, hit) {
-        stash.push(hit);
-        return pre + '\u0000' + (stash.length - 1) + '\u0000';
+        stash[key] = hit;
+        return pre + '\uE000' + key + '\uE001';
       });
     });
 
@@ -514,18 +516,18 @@
     });
 
     /* currency */
-    out = out.replace(/\$\s?([\d,]*\.?\d+)\s?([kKmMbB])?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/g, function (m) {
+    out = out.replace(/\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/g, function (m) {
       var s = currencySpoken(m);
       if (!s) return m;
       note(m, s); return s;
     });
-    out = out.replace(/£\s?([\d,]*\.?\d+)\s?([kKmMbB])?/g, function (m, n, suf) {
+    out = out.replace(/£\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?/g, function (m, n, suf) {
       var mul = suf ? ({ k: 1e3, m: 1e6, b: 1e9 })[suf.toLowerCase()] : 1;
       var v = num(n) * mul;
       var s = (v % 1 === 0 ? intWords(v) : decimalWords(String(v))) + (v === 1 ? ' pound' : ' pounds');
       note(m, s); return s;
     });
-    out = out.replace(/€\s?([\d,]*\.?\d+)\s?([kKmMbB])?/g, function (m, n, suf) {
+    out = out.replace(/€\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?/g, function (m, n, suf) {
       var mul = suf ? ({ k: 1e3, m: 1e6, b: 1e9 })[suf.toLowerCase()] : 1;
       var v = num(n) * mul;
       var s = (v % 1 === 0 ? intWords(v) : decimalWords(String(v))) + (v === 1 ? ' euro' : ' euros');
@@ -597,7 +599,7 @@
     });
 
     /* restore protected tokens */
-    out = out.replace(/\u0000(\d+)\u0000/g, function (m, i) { return stash[+i]; });
+    out = out.replace(/\uE000([A-Z])\uE001/g, function (m, ch) { return stash[ch] || m; });
 
     /* tidy: fix comma runs, spacing, recase sentence starts */
     out = out.replace(/,\s*,+/g, ',').replace(/\s+,/g, ',');
