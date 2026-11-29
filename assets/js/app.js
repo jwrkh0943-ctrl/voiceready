@@ -126,9 +126,9 @@
     }
     var p = fit.plan, pct = Math.min(100, fit.pct);
     var priceTxt = p.price === 0 ? '$0/mo' : '$' + p.price + '/mo';
-    var cta = p.price === 0
-      ? '<p class="tiny" style="margin:8px 0 0;color:#FFD9A0"><b>Free has no commercial licence.</b> If this is client work or a monetised channel, you need Starter or above.</p>'
-      : '';
+    var noteLine = p.price === 0
+      ? '<b style="color:#FFD9A0">Free has no commercial licence</b> — for client work or a monetised channel, Starter ($6/mo) is the first usable tier.'
+      : p.note + '. Voice cost per video on this plan: $' + fit.perVideo.toFixed(2) + '.';
     box.className = 'plan';
     box.innerHTML =
       '<div class="plan-top"><span class="plan-name">' + p.name + ' — ' + priceTxt + '</span>' +
@@ -136,8 +136,7 @@
       '<p><b>' + fit.pct + '% of one month</b> for a single video this length' +
       (fit.videos > 1 ? ' — about <b>' + fit.videos + ' videos</b> like this per month on ' + p.name + '.' : '.') + '</p>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="tiny muted" style="margin:6px 0 0">' + p.note + '. Voice cost per video on this plan: ' +
-      (p.price === 0 ? '$0' : '$' + fit.perVideo.toFixed(2)) + '. Prices checked ' + VR.PRICE_CHECKED + '.</p>' + cta +
+      '<p class="tiny muted" style="margin:6px 0 0">' + noteLine + ' Prices checked ' + VR.PRICE_CHECKED + '.</p>' +
       '<div class="actions"><a class="btn btn-primary btn-sm" href="' + ELEVEN + '" target="_blank" rel="sponsored noopener">' +
       (p.price === 0 ? 'Start free on ElevenLabs' : 'Start on ' + p.name + ' →') + '</a>' +
       '<a class="btn btn-sm" href="script-length.html">Monthly cost math</a></div>';

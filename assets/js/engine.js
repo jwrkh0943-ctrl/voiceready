@@ -32,6 +32,16 @@
     'macOS', 'Windows', 'wifi', 'Wi-Fi'
   ];
 
+  /* Brand names whose spoken form is not just the split words. */
+  var BRAND_SAY = {
+    'iPhone': 'eye phone', 'iPad': 'eye pad', 'iMac': 'eye mac', 'iOS': 'eye O S',
+    'iPadOS': 'eye pad O S', 'macOS': 'mac O S', 'eBay': 'ee bay', 'YouTube': 'you tube',
+    'OpenAI': 'open A I', 'ElevenLabs': 'eleven labs', 'ChatGPT': 'chat G P T',
+    'TikTok': 'tick tock', 'LinkedIn': 'linked in', 'GitHub': 'git hub',
+    'WhatsApp': 'whats app', 'PayPal': 'pay pal', 'Wi-Fi': 'why fye', 'WordPress': 'word press',
+    'JavaScript': 'java script', 'DeepMind': 'deep mind', 'Midjourney': 'mid journey'
+  };
+
   /* Acronyms we are confident should be read letter by letter. */
   var SPACED_ACRONYMS = {
     'AI': 'A I', 'API': 'A P I', 'ROI': 'R O I', 'SEO': 'S E O', 'CTA': 'C T A',
@@ -516,7 +526,9 @@
     return spoken + ' ' + u;
   }
   function splitCamel(w) {
-    return w.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+    if (BRAND_SAY[w]) return BRAND_SAY[w];
+    var parts = w.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+    return parts;
   }
 
   function correct(text, opts) {
