@@ -17,7 +17,7 @@
 <h1>VoiceReady engine tests</h1>
 <div class="sum" id="sum">running…</div>
 <pre id="out"></pre>
-<script src="assets/js/engine.js?v=4"></script>
+<script src="assets/js/engine.js?v=5"></script>
 <script>
 (function(){
   var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
@@ -80,7 +80,9 @@
     ok('repeated protected token', (c15.match(/4K/g) || []).length === 2, c15);
     var c16 = VR.correct('It is a $6 million mistake.', {}).text;
     has('million words', c16, 'six million dollars');
-    ok('no leftover million suffix', c16.indexOf('illion') === -1, c16);
+    ok('no doubled multiplier', c16.indexOf('millionillion') === -1 && c16.indexOf('million million') === -1, c16);
+    var c17 = VR.correct('That was a $6 million mistake.', {}).text;
+    has('million as adjective', c17, 'six million dollar mistake');
 
     var res = VR.analyze(VR.SAMPLES.messy, { model: 'v4', wpm: 150 });
     ok('messy issues > 8 [' + res.issues.length + ']', res.issues.length > 8);
