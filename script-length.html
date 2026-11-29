@@ -314,7 +314,7 @@
       var per = vids ? p.price / vids : 0;
       var isFit = fit.plan && fit.plan.name === p.name;
       return '<tr' + (isFit ? ' style="background:rgba(124,92,255,.12)"' : '') + '><td><b>' + p.name + '</b>' + (isFit ? ' <span class="tag" style="margin-left:6px">cheapest fit</span>' : '') + '</td>' +
-        '<td class="num">' + (p.price === 0 ? 'free' : '$' + p.price) + '</td>' +
+        '<td class="num">' + (p.price === 0 ? '$0' : '$' + p.price) + '</td>' +
         '<td class="num">' + p.credits.toLocaleString() + '</td>' +
         '<td class="num">' + (vids ? vids.toLocaleString() : '—') + '</td>' +
         '<td class="num">' + (vids ? money(per) : '—') + '</td>' +

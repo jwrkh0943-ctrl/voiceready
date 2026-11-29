@@ -262,7 +262,7 @@
     var count = 0, out;
 
     if (place === 'paragraph' || place === 'sentence' || place === 'turn'){
-      out = paras.map(function(p){
+      out = paras.map(function(p, pi){
         var ss = VR.sentences(p);
         if (place === 'sentence'){
           return ss.map(function(s,i){
@@ -272,7 +272,7 @@
         }
         if (place === 'turn'){
           return ss.map(function(s,i){
-            if (i === 0) return s;
+            if (i === 0 && pi === 0) return s;
             if (!startsTurn(s)) return s;
             count++; return tag(fmt,len,'short') + ' ' + s;
           }).join(' ');
@@ -323,6 +323,7 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+  $('g-text').value = VR.SAMPLES.clean;
   build();
 })();
 </script>
