@@ -336,12 +336,14 @@
         fix: ', ' + m.replace(/^\(|\)$/g, '') + ',' });
     });
     reEach(t, /[A-Za-z0-9]\/[A-Za-z0-9]/g, function (m, at) {
-      var before = t.slice(Math.max(0, at - 60), at + 1);
       var after = t.slice(at + 1, at + 9);
-      if (/https?:\/\/\S*\/$/.test(before)) return;                 /* inside a link */
-      if (/\b(?:com|net|org|io|co|ly|app|dev|ai)\/$/.test(before)) return; /* domain path */
-      if (/^\/\s?(?:mo|month|yr|year|day|week|hr|hour|k|m|b)\b/i.test(after)) return; /* price per unit */
-      if (m === '4/7' && /2$/.test(t.slice(Math.max(0, at - 1), at))) return; /* 24/7, handled above */
+      var tokenStart = at, tokenEnd = at + m.length;
+      while (tokenStart > 0 && !/\s/.test(t.charAt(tokenStart - 1))) tokenStart--;
+      while (tokenEnd < t.length && !/\s/.test(t.charAt(tokenEnd))) tokenEnd++;
+      var token = t.slice(tokenStart, tokenEnd);
+      if (/https?:\/\/|www\.|\.(?:com|net|org|io|co|ly|app|dev|ai)\b/i.test(token)) return; /* link or domain */
+      if (/^\/\s?(?:mo|month|yr|year|day|week|hr|hour|k|m|b)\b/i.test(after)) return;      /* price per unit */
+      if (m === '4/7' && /2$/.test(t.slice(Math.max(0, at - 1), at))) return;                /* 24/7 handled above */
       push(issues, { type: 'punctuation', severity: 'high', found: m, index: at,
         message: 'A slash is read "slash" or skipped. Write the word.',
         fix: m.replace('/', m.toLowerCase() === 'and/or' ? ' or ' : ' or ') });
