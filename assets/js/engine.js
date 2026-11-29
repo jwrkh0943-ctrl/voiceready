@@ -308,6 +308,9 @@
     /* 5 — acronyms */
     reEach(t, /\b[A-Z]{2,6}\b/g, function (m, at) {
       if (SAFE_ACRONYMS[m] === 1) return;
+      /* A shouted ordinary word ("BEFORE") is not an acronym; the all-caps rule
+         below turns it into normal case instead. */
+      if (!SPACED_ACRONYMS[m] && m.length >= 4 && /[AEIOUY]/.test(m)) return;
       push(issues, { type: 'acronyms', severity: 'medium', found: m, index: at,
         message: 'Acronym: the model chooses letters or a word, and different voices choose differently. Decide now.',
         fix: SPACED_ACRONYMS[m] || null });
