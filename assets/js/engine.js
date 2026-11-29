@@ -183,8 +183,11 @@
   function sentences(t) {
     var src = clean(t).replace(/\n+/g, ' ');
     if (!src) return [];
-    var parts = src.match(/[^.!?]+[.!?]+["'”’)]*(?=\s|$)|[^.!?]+$/g) || [];
-    return parts.map(function (s) { return s.trim(); }).filter(Boolean);
+    /* A sentence ends where punctuation is followed by whitespace. Marking the
+       boundary (instead of matching whole sentences) keeps the text before a
+       version number like "v2.5" — a dot between digits is not a boundary. */
+    var marked = src.replace(/([.!?]+["'”’)]*)(?=\s)/g, '$1\uE011');
+    return marked.split('\uE011').map(function (s) { return s.trim(); }).filter(Boolean);
   }
   function fmtTime(sec) {
     sec = Math.max(0, Math.round(sec));
