@@ -81,6 +81,10 @@
     ok('no orphan digit', c18.indexOf('v2.five') === -1, c18);
     var c19 = VR.correct('Check it BEFORE you generate.', {}).text;
     has('caps lowercased mid-sentence', c19, 'before you generate');
+    var shout = VR.analyze('Check it BEFORE you generate.', { model: 'v4' });
+    var shoutIssue = shout.issues.filter(function(i){ return i.found === 'BEFORE'; })[0];
+    ok('shouted word has a lowercase fix [' + (shoutIssue && shoutIssue.fix) + ']', !!shoutIssue && shoutIssue.fix === 'before');
+
     var paused = VR.addPauses('First line here. But the second line turns.\n\nNew paragraph.', { model: 'v4' });
     has('default medium pause', paused, '[pause]');
 
@@ -137,6 +141,11 @@
     has('beat markdown', md, '| # | Start |');
     var csv = VR.beatCsv(beats);
     has('beat csv', csv, 'index,start,length');
+
+    var sents = VR.sentences('It runs on Flash v2.5 now. See example.com/kit for more.');
+    ok('sentence split at version dot [' + sents.length + ']', sents.length === 2);
+    var caps2 = VR.captions('It runs on Flash v2.5 now.', { maxChars: 18, maxLines: 2 });
+    ok('version kept in one card', caps2.some(function(c){ return c.text.indexOf('v2.5') !== -1; }), JSON.stringify(caps2.map(function(c){return c.text;})));
 
     var caps = VR.captions('This is a fairly long sentence that should be split into several readable caption cards for a short video.', { maxChars: 18, maxLines: 2 });
     ok('captions exist [' + caps.length + ']', caps.length >= 3);
