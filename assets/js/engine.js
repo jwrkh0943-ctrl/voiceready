@@ -65,6 +65,13 @@
     min: 'minutes', wk: 'weeks', mo: 'months', yr: 'years', yrs: 'years'
   };
 
+  var NOUN_STOP = ['and', 'but', 'or', 'nor', 'in', 'on', 'of', 'to', 'for', 'per', 'a', 'an',
+    'the', 'more', 'less', 'plus', 'from', 'with', 'than', 'as', 'at', 'by', 'over', 'under',
+    'every', 'each', 'was', 'is', 'were', 'are', 'has', 'have', 'had', 'will', 'would', 'can',
+    'could', 'should', 'may', 'might', 'which', 'that', 'this', 'it', 'we', 'you', 'they',
+    'i', 'he', 'she', 'there', 'here', 'if', 'when', 'while', 'after', 'before', 'about',
+    'into', 'onto', 'up', 'down', 'off', 'out', 'ago', 'later', 'today', 'now'];
+
   var CONTRAST = ['but', 'however', 'so', 'because', 'now', 'here', 'heres', "here's",
     'look', 'first', 'second', 'third', 'finally', 'and', 'that', "that's", 'thats',
     'why', 'still', 'yet', 'instead', 'meanwhile', 'then', 'next', 'also'];
@@ -516,10 +523,17 @@
     });
 
     /* currency with a spelled multiplier: "$6 million" */
-    out = out.replace(/\$\s?([\d,]*\.?\d+)\s?(thousand|million|billion)\b(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/gi, function (m, n, mult, per) {
+    out = out.replace(/\$\s?([\d,]*\.?\d+)\s?(thousand|million|billion)\b(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/gi, function (m, n, mult, per, offset, whole) {
       var v = num(n);
       var spoken = (v % 1 === 0) ? intWords(v) : decimalWords(String(v));
-      var tail = ' ' + mult.toLowerCase() + (v === 1 && mult.toLowerCase() !== 'million' ? ' dollar' : ' dollars');
+      var singular = (v === 1 && mult.toLowerCase() !== 'million');
+      if (!per) {
+        /* "$6 million mistake" -> "six million dollar mistake" */
+        var next = (whole || '').slice(offset + m.length).replace(/^\s+/, '').split(/\s+/)[0] || '';
+        var nounPath = /^[A-Za-z]/.test(next) && NOUN_STOP.indexOf(next.toLowerCase().replace(/[^a-z']/g, '')) === -1;
+        if (nounPath) singular = true;
+      }
+      var tail = ' ' + mult.toLowerCase() + (singular ? ' dollar' : ' dollars');
       var period = per ? ' a ' + ({ mo: 'month', month: 'month', yr: 'year', year: 'year', day: 'day', week: 'week', hr: 'hour', hour: 'hour' })[per] : '';
       var say = spoken + tail + period;
       note(m, say);
