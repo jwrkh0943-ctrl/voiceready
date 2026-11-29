@@ -206,7 +206,7 @@
     if (!t.trim()) return { issues: issues, counts: emptyCounts(), words: 0, model: model };
 
     /* 1 — currency */
-    reEach(t, /\$\s?\d[\d,]*(?:\.\d+)?\s?(?:[kKmMbB])?(?:\s?\/\s?(?:mo|month|yr|year|day|week|hr|hour))?/g, function (m, at) {
+    reEach(t, /\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:thousand|million|billion|[kKmMbB])(?![A-Za-z]))?(?:\s?\/\s?(?:mo|month|yr|year|day|week|hr|hour))?/gi, function (m, at) {
       var risky = model.id === 'eleven_flash_v2_5';
       push(issues, {
         type: 'numbers', severity: risky ? 'high' : 'medium', found: m.trim(), index: at,
@@ -453,7 +453,7 @@
    * Corrections
    * ------------------------------------------------------------------ */
   function currencySpoken(raw) {
-    var m = raw.match(/^\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?$/);
+    var m = raw.match(/^\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])(?![A-Za-z]))?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?$/);
     if (!m) return null;
     var n = num(m[1]), mult = 1;
     if (m[2]) mult = ({ k: 1e3, m: 1e6, b: 1e9 })[m[2].toLowerCase()];
@@ -515,19 +515,30 @@
       out = out.replace(re, function (m, pre) { note(k, ABBREV[k]); return pre + ABBREV[k]; });
     });
 
+    /* currency with a spelled multiplier: "$6 million" */
+    out = out.replace(/\$\s?([\d,]*\.?\d+)\s?(thousand|million|billion)\b(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/gi, function (m, n, mult, per) {
+      var v = num(n);
+      var spoken = (v % 1 === 0) ? intWords(v) : decimalWords(String(v));
+      var tail = ' ' + mult.toLowerCase() + (v === 1 && mult.toLowerCase() !== 'million' ? ' dollar' : ' dollars');
+      var period = per ? ' a ' + ({ mo: 'month', month: 'month', yr: 'year', year: 'year', day: 'day', week: 'week', hr: 'hour', hour: 'hour' })[per] : '';
+      var say = spoken + tail + period;
+      note(m, say);
+      return say;
+    });
+
     /* currency */
-    out = out.replace(/\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/g, function (m) {
+    out = out.replace(/\$\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])(?![A-Za-z]))?(?:\s?\/\s?(mo|month|yr|year|day|week|hr|hour))?/g, function (m) {
       var s = currencySpoken(m);
       if (!s) return m;
       note(m, s); return s;
     });
-    out = out.replace(/£\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?/g, function (m, n, suf) {
+    out = out.replace(/£\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])(?![A-Za-z]))?/g, function (m, n, suf) {
       var mul = suf ? ({ k: 1e3, m: 1e6, b: 1e9 })[suf.toLowerCase()] : 1;
       var v = num(n) * mul;
       var s = (v % 1 === 0 ? intWords(v) : decimalWords(String(v))) + (v === 1 ? ' pound' : ' pounds');
       note(m, s); return s;
     });
-    out = out.replace(/€\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])\b)?/g, function (m, n, suf) {
+    out = out.replace(/€\s?([\d,]*\.?\d+)(?:\s?([kKmMbB])(?![A-Za-z]))?/g, function (m, n, suf) {
       var mul = suf ? ({ k: 1e3, m: 1e6, b: 1e9 })[suf.toLowerCase()] : 1;
       var v = num(n) * mul;
       var s = (v % 1 === 0 ? intWords(v) : decimalWords(String(v))) + (v === 1 ? ' euro' : ' euros');
