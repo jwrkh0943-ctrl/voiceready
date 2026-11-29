@@ -464,11 +464,17 @@
   var WEIGHT = { high: 5, medium: 3, low: 1.2 };
 
   function score(issues, words) {
-    var penalty = 0;
-    issues.forEach(function (i) { penalty += WEIGHT[i.severity] || 2; });
+    var penalty = 0, high = 0;
+    issues.forEach(function (i) {
+      penalty += WEIGHT[i.severity] || 2;
+      if (i.severity === 'high') high++;
+    });
     if (!issues.length) return 100;
-    var baseline = Math.max(60, words);
-    return Math.max(3, Math.min(99, Math.round(100 - (penalty * 60) / baseline)));
+    /* Density (per word) plus a floor for absolute damage: one bad price in a
+       40-word script should not hide behind a long word count. */
+    var baseline = Math.max(80, words);
+    var deduction = (penalty * 120) / baseline + high * 2;
+    return Math.max(3, Math.min(99, Math.round(100 - deduction)));
   }
   function grade(s) {
     if (s >= 92) return { title: 'Record-ready', note: 'Nothing here should surprise the voice model. Generate it.' };
