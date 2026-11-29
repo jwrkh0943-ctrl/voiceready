@@ -28,7 +28,11 @@
       list.innerHTML = '<li><span class="sev low"></span><span>Nothing obvious. Read the trickiest name out loud once before you generate.</span></li>';
       return;
     }
-    list.innerHTML = res.issues.slice(0, 4).map(function (i) {
+    var order = { high: 0, medium: 1, low: 2 };
+    var top = res.issues.slice().sort(function (a, b) {
+      return (order[a.severity] - order[b.severity]) || (a.index - b.index);
+    }).slice(0, 4);
+    list.innerHTML = top.map(function (i) {
       return '<li><span class="sev ' + i.severity + '"></span><span><b>' + (TYPE[i.type] || i.type) + '</b> · <code>' + esc(i.found) + '</code><br>' +
         esc(i.message) + (i.fix ? '<br><span class="mono" style="color:#B6F5C9">→ ' + esc(i.fix) + '</span>' : '') + '</span></li>';
     }).join('');
