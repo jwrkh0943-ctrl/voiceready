@@ -17,7 +17,7 @@
 <h1>VoiceReady engine tests</h1>
 <div class="sum" id="sum">running…</div>
 <pre id="out"></pre>
-<script src="assets/js/engine.js?v=6"></script>
+<script src="assets/js/engine.js?v=7"></script>
 <script>
 (function(){
   var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
@@ -83,6 +83,12 @@
     ok('no doubled multiplier', c16.indexOf('millionillion') === -1 && c16.indexOf('million million') === -1, c16);
     var c17 = VR.correct('That was a $6 million mistake.', {}).text;
     has('million as adjective', c17, 'six million dollar mistake');
+
+    var fp = VR.analyze('It costs $1,200/mo and runs 24/7 at example.com/kit.', { model: 'v4' });
+    var slashes = fp.issues.filter(function(i){ return i.type === 'punctuation' && i.found.indexOf('/') !== -1; });
+    ok('no slash false positives [' + JSON.stringify(slashes.map(function(i){return i.found;})) + ']', slashes.length === 0);
+    var dup = fp.issues.filter(function(i){ return i.found === '1,200'; });
+    ok('no duplicate number inside currency [' + dup.length + ']', dup.length === 0);
 
     var res = VR.analyze(VR.SAMPLES.messy, { model: 'v4', wpm: 150 });
     ok('messy issues > 8 [' + res.issues.length + ']', res.issues.length > 8);
