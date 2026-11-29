@@ -10,10 +10,10 @@
    * character; via the API, Flash/Turbo bill 0.5 per character.
    * ------------------------------------------------------------------ */
   var PLANS = [
-    { name: 'Free',    credits: 10000,   price: 0,   commercial: false, note: 'no commercial licence' },
-    { name: 'Starter', credits: 30000,   price: 6,   commercial: true,  note: 'commercial licence' },
-    { name: 'Creator', credits: 121000,  price: 22,  commercial: true,  note: 'commercial licence' },
-    { name: 'Pro',     credits: 600000,  price: 99,  commercial: true,  note: 'commercial licence' },
+    { name: 'Free',    credits: 10000,   price: 0,   commercial: false, note: 'No commercial licence' },
+    { name: 'Starter', credits: 30000,   price: 6,   commercial: true,  note: 'Commercial licence' },
+    { name: 'Creator', credits: 121000,  price: 22,  commercial: true,  note: 'Commercial licence' },
+    { name: 'Pro',     credits: 600000,  price: 99,  commercial: true,  note: 'Commercial licence' },
     { name: 'Scale',   credits: 1800000, price: 299, commercial: true,  note: '3 seats' }
   ];
   var PRICE_CHECKED = 'November 2026';
@@ -208,12 +208,14 @@
     opts = opts || {};
     var model = MODELS[opts.model] || MODELS.v4;
     var issues = [];
+    var moneySpans = [];
     var t = String(text || '');
     var words = countWords(t);
     if (!t.trim()) return { issues: issues, counts: emptyCounts(), words: 0, model: model };
 
     /* 1 — currency */
     reEach(t, /\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:thousand|million|billion|[kKmMbB])(?![A-Za-z]))?(?:\s?\/\s?(?:mo|month|yr|year|day|week|hr|hour))?/gi, function (m, at) {
+      moneySpans.push({ s: at, e: at + m.length });
       var risky = model.id === 'eleven_flash_v2_5';
       push(issues, {
         type: 'numbers', severity: risky ? 'high' : 'medium', found: m.trim(), index: at,
@@ -226,6 +228,7 @@
 
     /* 2 — percent, multipliers, ratios */
     reEach(t, /\b\d[\d,]*(?:\.\d+)?\s?%/g, function (m, at) {
+      moneySpans.push({ s: at, e: at + m.length });
       push(issues, { type: 'numbers', severity: 'medium', found: m.trim(), index: at,
         message: 'A percent sign is read three different ways depending on the model and language. Write "percent".',
         fix: spokenNumber(m.replace(/[%\s]/g, '')) + ' percent' });
@@ -236,6 +239,7 @@
         fix: spokenNumber(m.replace(/\s?[xX]$/, '')) + ' times' });
     });
     reEach(t, /\b24\s?\/\s?7\b/g, function (m, at) {
+      moneySpans.push({ s: at, e: at + m.length });
       push(issues, { type: 'numbers', severity: 'high', found: m.trim(), index: at,
         message: 'Slashes are not spoken. "24/7" can come out as "twenty four slash seven".',
         fix: 'twenty-four seven' });
@@ -243,6 +247,7 @@
 
     /* 3 — numbers with k/m/b and units */
     reEach(t, /\b\d[\d,]*(?:\.\d+)?\s?[kKmMbB]\b/g, function (m, at) {
+      moneySpans.push({ s: at, e: at + m.length });
       push(issues, { type: 'numbers', severity: 'high', found: m.trim(), index: at,
         message: 'The letter is often read as a letter: "10k" becomes "ten kay". Expand it.',
         fix: expandSuffix(m) });
@@ -253,29 +258,38 @@
         fix: unitSpoken(m) });
     });
 
+    function inMoney(at) {
+      return moneySpans.some(function (x) { return at >= x.s && at < x.e; });
+    }
+
     /* 4 — ordinals, decimals, long digit strings, years */
     reEach(t, /\b\d+(?:st|nd|rd|th)\b/gi, function (m, at) {
+      if (inMoney(at)) return;
       var n = parseInt(m, 10);
       push(issues, { type: 'numbers', severity: 'low', found: m.trim(), index: at,
         message: 'Ordinal suffixes are not always recognised.',
         fix: ordinalWords(n) });
     });
     reEach(t, /\b\d+\.\d+\b/g, function (m, at) {
+      if (inMoney(at)) return;
       push(issues, { type: 'numbers', severity: 'medium', found: m.trim(), index: at,
         message: 'A decimal point is silent. Write "point" so the model does not say "dot".',
         fix: decimalWords(m) });
     });
     reEach(t, /\b\d{5,}\b/g, function (m, at) {
+      if (inMoney(at)) return;
       push(issues, { type: 'numbers', severity: 'medium', found: m.trim(), index: at,
         message: 'Long digit strings are read as one giant number ("one hundred twenty-three thousand…") instead of digits.',
         fix: digitsWords(m) });
     });
     reEach(t, /\b(?:19|20)\d{2}\b/g, function (m, at) {
+      if (inMoney(at)) return;
       push(issues, { type: 'numbers', severity: 'low', found: m.trim(), index: at,
         message: 'Some models read a year as a cardinal number ("two thousand twenty-six" is fine, "twenty twenty-six" is human). Check it by ear.',
         fix: yearWords(+m) });
     });
     reEach(t, /\b\d{1,3}(?:,\d{3})+\b/g, function (m, at) {
+      if (inMoney(at)) return;
       push(issues, { type: 'numbers', severity: 'medium', found: m.trim(), index: at,
         message: 'Thousands separators are dropped or read as a pause. Spell the number.',
         fix: intWords(num(m)) });
@@ -322,6 +336,12 @@
         fix: ', ' + m.replace(/^\(|\)$/g, '') + ',' });
     });
     reEach(t, /[A-Za-z0-9]\/[A-Za-z0-9]/g, function (m, at) {
+      var before = t.slice(Math.max(0, at - 60), at + 1);
+      var after = t.slice(at + 1, at + 9);
+      if (/https?:\/\/\S*\/$/.test(before)) return;                 /* inside a link */
+      if (/\b(?:com|net|org|io|co|ly|app|dev|ai)\/$/.test(before)) return; /* domain path */
+      if (/^\/\s?(?:mo|month|yr|year|day|week|hr|hour|k|m|b)\b/i.test(after)) return; /* price per unit */
+      if (m === '4/7' && /2$/.test(t.slice(Math.max(0, at - 1), at))) return; /* 24/7, handled above */
       push(issues, { type: 'punctuation', severity: 'high', found: m, index: at,
         message: 'A slash is read "slash" or skipped. Write the word.',
         fix: m.replace('/', m.toLowerCase() === 'and/or' ? ' or ' : ' or ') });
@@ -451,7 +471,7 @@
   function grade(s) {
     if (s >= 92) return { title: 'Record-ready', note: 'Nothing here should surprise the voice model. Generate it.' };
     if (s >= 80) return { title: 'Mostly clean', note: 'A couple of small fixes and this is safe to generate.' };
-    if (s >= 62) return { title: 'Robotic in places', note: 'The high-risk items are what makes a voice sound like a machine. Fix those first.' };
+    if (s >= 62) return { title: 'Robotic in places', note: 'The high-risk items are what make a voice sound like a machine.' };
     if (s >= 40) return { title: 'Needs a pass', note: 'Enough risk here that listeners will notice the voice before the content.' };
     return { title: 'Rewrite the risky parts', note: 'This script fights the model. Fix the numbers, names and long sentences before generating.' };
   }

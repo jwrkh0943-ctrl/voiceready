@@ -125,7 +125,7 @@
       return;
     }
     var p = fit.plan, pct = Math.min(100, fit.pct);
-    var priceTxt = p.price === 0 ? 'free' : '$' + p.price + '/mo';
+    var priceTxt = p.price === 0 ? '$0/mo' : '$' + p.price + '/mo';
     var cta = p.price === 0
       ? '<p class="tiny" style="margin:8px 0 0;color:#FFD9A0"><b>Free has no commercial licence.</b> If this is client work or a monetised channel, you need Starter or above.</p>'
       : '';
