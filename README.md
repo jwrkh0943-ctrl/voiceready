@@ -44,5 +44,5 @@ Upload the folder contents to the `voiceready` repository (branch `main`), with 
 
 ## Tests
 
-Open `/voiceready/dev-tests.html` — it runs ~60 assertions against `engine.js` and prints
+Open `/voiceready/dev-tests.html` — it runs 76 assertions against `engine.js` and prints
 pass/fail plus the summary in the page title.
