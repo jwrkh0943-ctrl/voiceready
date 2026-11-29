@@ -183,7 +183,7 @@
   function sentences(t) {
     var src = clean(t).replace(/\n+/g, ' ');
     if (!src) return [];
-    var parts = src.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g) || [];
+    var parts = src.match(/[^.!?]+[.!?]+["'”’)]*(?=\s|$)|[^.!?]+$/g) || [];
     return parts.map(function (s) { return s.trim(); }).filter(Boolean);
   }
   function fmtTime(sec) {
@@ -320,9 +320,10 @@
     reEach(t, /\b[A-Z]{3,}\b/g, function (m, at) {
       if (SPACED_ACRONYMS[m] || SAFE_ACRONYMS[m]) return;
       if (/^[A-Z]{3,}$/.test(m) && issues.some(function (i) { return i.type === 'acronyms' && i.found === m; })) return;
+      var mid = /[a-z0-9,;:]\s+$/.test(t.slice(0, at));
       push(issues, { type: 'acronyms', severity: 'low', found: m, index: at,
-        message: 'All-caps words are read as acronyms ("VERY" can be spelled out). Use title case for emphasis.',
-        fix: titleCase(m) });
+        message: 'All-caps words are read as acronyms ("VERY" can be spelled out). Use normal case for emphasis.',
+        fix: mid ? m.toLowerCase() : titleCase(m) });
     });
 
     /* 7 — brand / camelCase names */
@@ -850,8 +851,10 @@
     var rows = [], seen = {};
     reEach(String(text || ''), /\b[A-Z]{2,6}\b/g, function (m) {
       if (seen[m] || SAFE_ACRONYMS[m] === 1) return;
+      if (!SPACED_ACRONYMS[m] && m.length >= 4 && /[AEIOUY]/.test(m)) return; /* ordinary shouted word */
       seen[m] = 1;
-      rows.push({ word: m, why: 'Acronym — letters or word?', say: (SPACED_ACRONYMS[m] || m.split('').join(' ')), kind: 'acronym' });
+      rows.push({ word: m, why: SPACED_ACRONYMS[m] ? 'Acronym — read as letters' : 'Acronym — decide letters or word',
+        say: (SPACED_ACRONYMS[m] || m.split('').join(' ')), kind: 'acronym' });
     });
     reEach(String(text || ''), /\b(?:[a-z]+[A-Z][A-Za-z0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b/g, function (m) {
       if (seen[m]) return;
