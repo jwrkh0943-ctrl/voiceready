@@ -17,7 +17,7 @@
 <h1>VoiceReady engine tests</h1>
 <div class="sum" id="sum">running…</div>
 <pre id="out"></pre>
-<script src="assets/js/engine.js?v=5"></script>
+<script src="assets/js/engine.js?v=6"></script>
 <script>
 (function(){
   var VR = window.VR, pass = 0, fail = 0, lines = [], details = [];
@@ -78,7 +78,7 @@
 
     var c15 = VR.correct('Shoot in 4K, deliver in 4K.', {}).text;
     ok('repeated protected token', (c15.match(/4K/g) || []).length === 2, c15);
-    var c16 = VR.correct('It is a $6 million mistake.', {}).text;
+    var c16 = VR.correct('The budget is $6 million.', {}).text;
     has('million words', c16, 'six million dollars');
     ok('no doubled multiplier', c16.indexOf('millionillion') === -1 && c16.indexOf('million million') === -1, c16);
     var c17 = VR.correct('That was a $6 million mistake.', {}).text;
