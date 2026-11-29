@@ -68,12 +68,19 @@
     ok('no double space', !/  /.test(c11), c11);
     has('versions word', c11, 'two versions');
     var c12 = VR.correct('Price: $1,200.50 total.', {}).text;
-    has('decimal money', c12, 'twelve hundred');
+    has('decimal money', c12, 'one thousand two hundred point five dollars total');
+    ok('currency spacing', c12.indexOf('dollarstotal') === -1, c12);
     var c13 = VR.correct('In 2026 we shipped it.', {}).text;
     has('year', c13, 'twenty twenty-six');
     var c14 = VR.correct('Rounding to 4K and 5G.', {}).text;
     has('4K protected', c14, '4K');
     has('5G protected', c14, '5G');
+
+    var c15 = VR.correct('Shoot in 4K, deliver in 4K.', {}).text;
+    ok('repeated protected token', (c15.match(/4K/g) || []).length === 2, c15);
+    var c16 = VR.correct('It is a $6 million mistake.', {}).text;
+    has('million words', c16, 'six million dollars');
+    ok('no leftover million suffix', c16.indexOf('illion') === -1, c16);
 
     var res = VR.analyze(VR.SAMPLES.messy, { model: 'v4', wpm: 150 });
     ok('messy issues > 8 [' + res.issues.length + ']', res.issues.length > 8);
@@ -96,12 +103,16 @@
     ok('style none has no tags', none.indexOf('pause') === -1 && none.indexOf('break') === -1, none);
 
     var fit = VR.planFit(870);
-    ok('planFit 870 = Starter [' + (fit.plan && fit.plan.name) + ']', fit.plan && fit.plan.name === 'Starter');
-    ok('planFit pct sane [' + fit.pct + ']', fit.pct > 2 && fit.pct < 4);
+    ok('planFit 870 = Free [' + (fit.plan && fit.plan.name) + ']', fit.plan && fit.plan.name === 'Free');
+    eq('planFit pct', fit.pct, 8.7);
+    var fitBig = VR.planFit(35000);
+    ok('planFit 35000 = Creator [' + (fitBig.plan && fitBig.plan.name) + ']', fitBig.plan && fitBig.plan.name === 'Creator');
     var fit2 = VR.planFit(9000);
     ok('planFit 9000 = Free', fit2.plan && fit2.plan.name === 'Free');
     var fit3 = VR.planFit(900000);
-    ok('planFit 900k = over', fit3.over === true);
+    ok('planFit 900k = Scale [' + (fit3.plan && fit3.plan.name) + ']', fit3.plan && fit3.plan.name === 'Scale');
+    var fit4 = VR.planFit(2000000);
+    ok('planFit 2M = over', fit4.over === true);
 
     var beats = VR.beatSheet(VR.SAMPLES.clean, { wpm: 150 });
     ok('beats rows >= 3 [' + beats.length + ']', beats.length >= 3);
