@@ -299,7 +299,7 @@
       $('r-month-cost').textContent = money(p.price);
       var pct = Math.min(100, fit.pct);
       box.className = 'plan';
-      box.innerHTML = '<div class="plan-top"><span class="plan-name">' + p.name + ' — ' + (p.price === 0 ? 'free' : '$' + p.price + '/mo') + '</span>' +
+      box.innerHTML = '<div class="plan-top"><span class="plan-name">' + p.name + ' — ' + (p.price === 0 ? '$0/mo' : '$' + p.price + '/mo') + '</span>' +
         '<span class="plan-price">' + fit.pct + '% of the month</span></div>' +
         '<p><b>' + d.videos + ' videos</b> at ' + d.chars.toLocaleString() + ' characters uses ' + monthly.toLocaleString() +
         ' of ' + p.credits.toLocaleString() + ' credits.' + (fit.pct > 80 ? ' That is tight — any retake pushes you over.' : '') + '</p>' +
