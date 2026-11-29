@@ -559,6 +559,8 @@
 
     /* links and handles */
     out = out.replace(/https?:\/\/\S+|www\.\S+/gi, function (m) { note(m, ''); return ''; });
+    /* a removed link often leaves "…, link:" dangling at the end of a line */
+    out = out.replace(/[,\s]*\blink:\s*(?=$|\n)/gi, '. ');
     out = out.replace(/[@#]([A-Za-z0-9_]{2,})/g, function (m, w) { note(m, w); return w; });
     /* emoji */
     out = out.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, function (m) { note(m, ''); return ''; });
