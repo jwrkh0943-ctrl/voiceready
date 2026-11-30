@@ -392,3 +392,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   border-radius:5px;padding:1px 5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}}
+
+/* --- site network: more free tools --- */
+.more-tools{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-2);padding:16px 18px;margin-bottom:24px}
+.more-tools h4{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.mt-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.mt-links a{font-size:13px;color:var(--text-2);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent;display:inline-block}
+.mt-links a:hover{color:#fff;border-bottom-color:var(--violet)}
+.mt-links .mt-kit{color:var(--violet);font-weight:700}
+.mt-links .mt-book{font-weight:700}
