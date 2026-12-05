@@ -61,6 +61,21 @@
           "@type": "Question",
           "name": "Do the pause tags count as characters?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Break tags and audio tags are part of the text you submit, so they are counted in the character total. A handful of short pauses is negligible; a tag after every sentence adds thousands of characters to a long script and can also make the delivery unstable." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do unused ElevenLabs credits roll over?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On paid plans, unused credits roll over for up to two months, capped at three times the monthly quota. The Free tier does not roll over, so a quiet month buys you a busy one rather than an unlimited buffer." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many characters is a 20-minute podcast episode?",
+          "acceptedAnswer": { "@type": "Answer", "text": "About 17,400 characters at 150 words per minute, which is 3,000 words. On Multilingual v2 that takes four generations, because a single generation in the web app stops at 5,000 characters." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I generate a 10-minute script in one go?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On Eleven v4 the per-generation cap is 10,000 characters, so a 10-minute script of about 8,700 characters fits. On the other models the cap is 5,000 characters, so split the script at a paragraph break." }
         }
       ]
     }
@@ -224,6 +239,36 @@
 
     <div class="note"><b>Before you upgrade:</b> run the script through the <a href="./">VoiceReady script doctor</a>. Numbers, acronyms, brand names and 30-word sentences are the four things that send a generation back for a retake. Fixing them in the draft costs nothing.</div>
 
+    <h2>Three publishing schedules, costed</h2>
+    <p>Monthly numbers at 150 words per minute, with a 1.5× retake allowance — halfway between one clean take and three attempts per line.</p>
+    <div class="table-wrap" style="margin:16px 0">
+      <table>
+        <thead><tr><th>Schedule</th><th class="num">Videos / mo</th><th class="num">Characters</th><th class="num">With retakes</th><th>Smallest plan</th></tr></thead>
+        <tbody>
+          <tr><td>5 × 30-second Shorts a week</td><td class="num">20</td><td class="num">8,800</td><td class="num">13,200</td><td>Starter — 44% used</td></tr>
+          <tr><td>1 × 8-minute video + 3 Shorts a week</td><td class="num">16</td><td class="num">33,120</td><td class="num">49,680</td><td>Creator — 41% used</td></tr>
+          <tr><td>Daily 20-minute podcast</td><td class="num">30</td><td class="num">522,000</td><td class="num">783,000</td><td>Scale — Pro's 600,000 does not cover it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The pattern repeats at every size: the plan you need is <em>videos per month × characters per video × retake factor</em>. Short-form schedules land on Starter or Creator almost every time. Anything daily and longer than ten minutes leaves the subscription tiers behind and belongs on the API, where Flash and Turbo bill 0.5 credits per character.</p>
+
+    <h2>The per-generation cap nobody budgets for</h2>
+    <p>Credits are not the only limit. In the web app a single generation runs to 10,000 characters on Eleven v4 and 5,000 on the other models. A 10-minute script of 8,700 characters therefore fits in one go only on v4; on Multilingual v2 it is two generations, and a 20-minute podcast episode of 17,400 characters is four.</p>
+    <p>Splitting has two costs worth knowing before you plan a season. Every chunk boundary is an edit point where the tone can drift, so cut at a paragraph rather than mid-sentence; and a retake near the end of a long script only costs you the last chunk, which is the one advantage of splitting.</p>
+
+    <h2>What a retake really costs</h2>
+    <div class="table-wrap" style="margin:16px 0">
+      <table>
+        <thead><tr><th>Script</th><th class="num">1 take</th><th class="num">1.5×</th><th class="num">2×</th><th class="num">3×</th></tr></thead>
+        <tbody>
+          <tr><td>60-second Short (870 characters)</td><td class="num">870</td><td class="num">1,305</td><td class="num">1,740</td><td class="num">2,610</td></tr>
+          <tr><td>8-minute video (6,960 characters)</td><td class="num">6,960</td><td class="num">10,440</td><td class="num">13,920</td><td class="num">20,880</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A weekly 8-minute channel at 2× retakes is 55,680 characters a month — Creator covers it with room for about 70 Shorts. At 3× it is 83,520, and the same plan starts to feel tight. That is the argument for fixing the script before you generate, not for a bigger plan: the draft check is free at any volume.</p>
+
     <h2>Frequently asked</h2>
     <div class="faq">
       <details open><summary>How many words is a 60-second video?</summary><p>About 150 at a normal narration pace, 165–175 for fast short-form delivery. Leave a little headroom: 140 words plus a beat of silence reads better than 165 words crammed in.</p></details>
@@ -231,6 +276,9 @@
       <details><summary>How many credits per character does ElevenLabs use?</summary><p>About 1 credit per character in the web app for every model; 0.5 per character for Flash and Turbo through the API.</p></details>
       <details><summary>Do pause tags count as characters?</summary><p>Yes — tags are part of the submitted text. A few pauses are negligible; a tag after every sentence adds thousands of characters and can destabilise the delivery.</p></details>
       <details><summary>Why does my credit count differ from the tool's?</summary><p>Because ElevenLabs counts exactly what you submit, including line breaks, tags and any text you paste from a document with hidden characters. Paste the final version, not the draft.</p></details>
+      <details><summary>Do unused ElevenLabs credits roll over?</summary><p>On paid plans, unused credits roll over for up to two months, capped at three times your monthly quota. The Free tier does not roll over, so a quiet month buys you a busy one rather than an unlimited buffer.</p></details>
+      <details><summary>How many characters is a 20-minute podcast episode?</summary><p>About 17,400 at 150 words per minute — 3,000 words. On Multilingual v2 that is four generations, because a single web-app generation stops at 5,000 characters.</p></details>
+      <details><summary>Can I generate a 10-minute script in one go?</summary><p>On Eleven v4, yes: the per-generation cap is 10,000 characters and an 8,700-character script fits. On the other models the cap is 5,000, so split it at a paragraph break.</p></details>
     </div>
 
     <div class="related">

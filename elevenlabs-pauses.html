@@ -27,7 +27,7 @@
       "author": { "@type": "Organization", "name": "VoiceReady" },
       "publisher": { "@type": "Organization", "name": "VoiceReady" },
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/elevenlabs-pauses.html"
     },
     {
@@ -53,6 +53,26 @@
           "@type": "Question",
           "name": "Do pause tags cost credits?",
           "acceptedAnswer": { "@type": "Answer", "text": "Tags are part of the text you submit, so they count toward the character count, and characters are what your monthly allowance is spent on. A handful is negligible; a tag after every sentence in a long script is not." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ElevenLabs pause at commas and full stops by itself?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Punctuation sets the default rhythm, and on Eleven v4 capitalisation and ellipses shift it further. A tag is for the pause you want longer or more deliberate than the sentence implies, not for every comma." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my 3-second break shorter than three seconds?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The tag sets a cap rather than an exact length. The model blends the break into the surrounding rhythm, and voices trained with filler sounds can fill part of it. Measure the gap in an editor when the exact length matters." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pause in the middle of a sentence on v3 or v4?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, with the [short pause] audio tag, which is made for an aside inside a sentence. On Multilingual v2, Flash v2 and Flash v2.5 a break of 0.2 to 0.3 seconds does the same job." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do pauses work through the API?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break tags are documented for API use on every model except Eleven v3 and v4, with the same three-second cap. On v3 and v4, send audio tags in the text instead." }
         }
       ]
     }
@@ -172,6 +192,50 @@ That&rsquo;s the thing. Nobody asks the obvious question.</div>
       </table>
     </div>
 
+    <h2>Three scripts, timed</h2>
+    <p>Pause advice only gets useful once you put numbers on it. These three are the formats most people are actually producing, with the pause budget written out.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Format</th><th>Model</th><th>Pauses</th><th class="num">Characters the pauses add</th><th>What it fixes</th></tr></thead>
+        <tbody>
+          <tr><td>30-second Short</td><td>Eleven v4</td><td>3 audio tags</td><td class="num">33</td><td>A hook that runs straight into the payoff</td></tr>
+          <tr><td>8-minute explainer</td><td>Multilingual v2</td><td>6 breaks, 0.8s</td><td class="num">126</td><td>Chapter changes that sound like one long paragraph</td></tr>
+          <tr><td>10-minute audiobook chapter</td><td>Multilingual v2</td><td>~37 breaks, 0.35s</td><td class="num">814</td><td>Sentences that never let the listener breathe</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1. A 30-second Short on Eleven v4</h3>
+    <p>Three pauses and no more: one after the claim, one before the reveal, one before the call to action. On v4 those are audio tags, because the model does not read SSML.</p>
+    <div class="out" style="margin:14px 0">Most people blame the algorithm for a dead channel. [short pause] The real problem is the first two seconds: nothing in them promises anything.
+
+[short pause]
+
+Here is the fix, and it takes one line of script. [pause] Try it on the next upload.</div>
+    <p>The bill for that: <code>[short pause]</code> is thirteen characters and <code>[pause]</code> is seven, so the whole pause budget of a 440-character Short is 33 characters — about 0.1% of a 30,000-credit month. Short-form is never where pauses hurt your allowance; it is where they change whether anyone watches.</p>
+
+    <h3>2. An 8-minute explainer on Multilingual v2</h3>
+    <p>Once per chapter, at the moment the topic changes — six sections means six breaks at 0.8 seconds. Put the tag after the last sentence of the section, not before the heading line, so the silence belongs to the thought that just finished.</p>
+    <div class="out" style="margin:14px 0">...that is how the pricing tier is decided.
+
+&lt;break time="0.8s" /&gt;
+
+The second thing to check is the export setting.</div>
+    <p>Six tags at 21 characters each is 126 characters — a rounding error. This is the format where pauses are cheapest and most audible, because the listener is following an argument rather than scrolling.</p>
+
+    <h3>3. A 10-minute audiobook chapter</h3>
+    <p>Narration is where pauses earn their keep and where they can quietly blow the budget. A 0.35-second break every 40 words is roughly 37 tags in an 8,700-character script — about 800 extra characters, or 9% more credits per chapter.</p>
+    <p>That is the honest price of a chapter that sounds read rather than generated, so decide it deliberately: pause at paragraph ends and before turns (about 12 tags), or take the full 37 and pay the 9%. What you should not do is sprinkle a tag after every sentence and then wonder why the voice sounds unsteady.</p>
+
+    <h2>Before the line, or after it?</h2>
+    <p>A break asks the model to stop; where you put it decides whether the listener hears a thought ending or a sentence cut in half.</p>
+    <ul>
+      <li><b>After the line you want to land.</b> The silence belongs to the sentence that just finished, so the next one starts clean. This is the safe default for reveals and section changes.</li>
+      <li><b>Before a turn word.</b> A break placed before “but”, “so”, “here”, “now” or “that is why” reads as a person gathering themselves before contradicting you — the most human-sounding single pause there is.</li>
+      <li><b>Never inside a number or a name.</b> “Six … dollars” and “Open … AI” are what a mid-phrase break produces. Read the line out loud before you paste the tag.</li>
+      <li><b>Not at the very start.</b> A break in the first characters of a generation is often swallowed, and it delays the hook everything depends on.</li>
+    </ul>
+
     <h2>Where pauses go wrong</h2>
     <ul>
       <li><b>A tag after every sentence.</b> The model starts racing to get through them and the audio gets artefacts. Choose the sentence boundaries that matter.</li>
@@ -188,6 +252,10 @@ That&rsquo;s the thing. Nobody asks the obvious question.</div>
       <details><summary>How long can an ElevenLabs pause be?</summary><p>Up to three seconds with break tags. For longer silence, cut it in the editor.</p></details>
       <details><summary>Can I use too many pauses?</summary><p>Yes. ElevenLabs documents instability — faster speech, extra noise — with excessive breaks. Aim for two or three per minute.</p></details>
       <details><summary>Do pause tags cost credits?</summary><p>They are part of the submitted text, so they count toward the character total that your allowance covers.</p></details>
+      <details><summary>Does ElevenLabs pause at commas and full stops by itself?</summary><p>Yes. Punctuation sets the default rhythm, and on Eleven v4 capitalisation and ellipses shift it further. Add a tag for the pause you want longer or more deliberate than the sentence implies, not for every comma.</p></details>
+      <details><summary>Why is my 3-second break shorter than three seconds?</summary><p>The tag sets a cap, not a metronome. The model blends the break into the surrounding rhythm, and a voice trained with filler sounds can fill part of it with an “uh”. If the exact length matters, measure the gap in your editor.</p></details>
+      <details><summary>Can I pause in the middle of a sentence on v3 or v4?</summary><p>Yes — <code>[short pause]</code> is exactly for that: an aside inside a sentence. On the v2 models, a break of 0.2 to 0.3 seconds does the same job.</p></details>
+      <details><summary>Do pauses work through the API?</summary><p>Break tags are documented for API use on every model except Eleven v3 and v4, with the same three-second cap. On v3 and v4, send audio tags in the text instead.</p></details>
     </div>
 
     <div class="related">

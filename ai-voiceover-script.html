@@ -27,7 +27,7 @@
       "author": { "@type": "Organization", "name": "VoiceReady" },
       "publisher": { "@type": "Organization", "name": "VoiceReady" },
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "mainEntityOfPage": "https://jwrkh0943-ctrl.github.io/voiceready/ai-voiceover-script.html"
     },
     {
@@ -53,6 +53,21 @@
           "@type": "Question",
           "name": "What punctuation should I avoid in TTS scripts?",
           "acceptedAnswer": { "@type": "Answer", "text": "Parentheses, slashes, semicolons and repeated exclamation marks. They are either silent, spoken out loud, or they confuse the pause logic. Periods, commas and dashes do the same job predictably." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many words is a 15-second Short?",
+          "acceptedAnswer": { "@type": "Answer", "text": "About 38 words at 150 words per minute, roughly 220 characters. There is no room for a second idea, so the hook and the point have to share one sentence." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which rule can I skip when I am short on time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Rule 6, the pronunciation list. Rules 1 to 3 are the ones that come back as a full retake; a pronunciation fix can be added after the first video without re-recording anything already published." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does writing numbers as words cost more credits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A little: one thousand dollars is 14 characters longer than $1,000. At 150 words per minute that is a rounding error in the bill, and it buys a predictable reading." }
         }
       ]
     }
@@ -147,6 +162,36 @@
     <h2>Rule 6 — Keep a pronunciation list</h2>
     <p>Every channel has five to ten words the model will get wrong forever: product names, place names, a founder's surname, a technical term. Put them in one list, fix the ones you can with spelling (“Open AI”, “A P I”), and put the rest in a pronunciation dictionary so the fix applies to every future generation instead of every retake.</p>
 
+    <h2>Five formats, five skeletons</h2>
+    <p>The six rules hold at every length, but one of them does most of the work in each format. Lengths below are at 150 words per minute, retakes excluded.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Format</th><th class="num">Words</th><th class="num">Characters</th><th>Structure</th><th>Rule that matters most</th></tr></thead>
+        <tbody>
+          <tr><td>15-second Short</td><td class="num">38</td><td class="num">220</td><td>Hook → one point → CTA</td><td>1 — one clause per sentence</td></tr>
+          <tr><td>30-second Short</td><td class="num">75</td><td class="num">440</td><td>Hook → two points → CTA</td><td>1 — no sentence over 12 words</td></tr>
+          <tr><td>60-second Short</td><td class="num">150</td><td class="num">870</td><td>Hook → three points → CTA → caption line</td><td>4 — one idea per paragraph</td></tr>
+          <tr><td>8-minute explainer</td><td class="num">1,200</td><td class="num">6,960</td><td>Hook → five or six chapters → recap</td><td>2 and 3 — every number and acronym spoken</td></tr>
+          <tr><td>20-second ad read</td><td class="num">50</td><td class="num">290</td><td>Problem → product → offer → CTA</td><td>5 — the pause before the offer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two things follow from the table. Under a minute, the binding constraint is rule 1: there is no room to recover from a 25-word sentence. Over five minutes, it is rules 2 and 3, because a single misread number or acronym in a long video is a retake of the whole generation.</p>
+
+    <h2>Where two rules pull against each other</h2>
+    <p>The rules are not free. Obeying one usually costs something in another, and knowing the trade is what keeps a script from being sanded flat.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Trade</th><th>What it costs</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>Numbers as words vs characters</td><td>“$1,000” becomes “one thousand dollars”: 6 characters to 20, so 14 more per mention</td><td>Spell out the numbers the listener must hear exactly; leave years and version numbers as digits</td></tr>
+          <tr><td>Short sentences vs flow</td><td>A script of nothing but 8-word sentences sounds like a list of bullets</td><td>Alternate: short, short, then one longer sentence that carries the idea</td></tr>
+          <tr><td>Acronyms spelled out vs pace</td><td>“A P I” adds four characters and a beat every time it appears</td><td>Spell it on first mention, then keep the short form if the voice handled it correctly</td></tr>
+          <tr><td>One idea per paragraph vs runtime</td><td>More paragraphs means more pauses, so the same words run longer</td><td>Budget 10% extra runtime and cut 10% of the words to compensate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>Before and after</h2>
     <div class="grid-2" style="margin:16px 0">
       <div class="card">
@@ -170,6 +215,9 @@ That is why every script now goes through an A P I check first. It costs twenty-
       <details><summary>How long should a paragraph be?</summary><p>Two to four sentences, 40–60 words. One paragraph equals one beat and one visual block.</p></details>
       <details><summary>Does formatting change the credit cost?</summary><p>Barely. Spelling out numbers adds characters, but deleting a URL or emoji saves more than the rewrite costs.</p></details>
       <details><summary>What punctuation should I avoid?</summary><p>Parentheses, slashes, semicolons and repeated exclamation marks. They are silent, spoken out loud, or they confuse the pause logic.</p></details>
+      <details><summary>How many words is a 15-second Short?</summary><p>About 38 at 150 words per minute, roughly 220 characters. There is no room for a second idea, so write the hook and the point in the same breath.</p></details>
+      <details><summary>Which rule can I skip when I am short on time?</summary><p>Rule 6 — the pronunciation list. Rules 1 to 3 are the ones that come back as a full retake; a pronunciation fix can be added after the first video without re-recording anything you have already published.</p></details>
+      <details><summary>Does writing numbers as words cost more credits?</summary><p>A little: “one thousand dollars” is 14 characters longer than “$1,000”. At 150 words per minute that is a rounding error, and it buys a predictable reading.</p></details>
     </div>
 
     <div class="related">

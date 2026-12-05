@@ -52,6 +52,21 @@
           "@type": "Question",
           "name": "Do break tags work in other TTS services?",
           "acceptedAnswer": { "@type": "Answer", "text": "Break tags are standard SSML (W3C). Amazon Polly, Google Cloud TTS, Azure and most SSML engines accept the same element, though the maximum duration and the exact attribute differ, so check the vendor's limit before pasting a 3-second break." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Amazon Polly cap a break at ten seconds?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Amazon Polly documents a maximum break of 10 seconds or 10000 milliseconds in every voice type, and it also accepts a strength attribute if you would rather describe the pause than count it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I write strength instead of a number of seconds?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On Amazon Polly and Google Cloud TTS, yes: weak, medium, strong and x-strong map to a comma, a sentence and a paragraph. ElevenLabs only reads a time value, so a strength attribute there is ignored." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the tags themselves add to what I pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In ElevenLabs they are submitted characters like any other, so they count toward the credit total. In Google Cloud TTS the SSML counts toward the input character limit. A tag every few paragraphs is noise; a tag after every sentence is a line item." }
         }
       ]
     }
@@ -198,12 +213,40 @@
     </div>
     <p>Pauses are part of the text you submit, so they add characters to the bill. A 0.35-second break tag is nineteen characters; a hundred of them is nearly two thousand characters, which is a real slice of a 30,000-credit month. The counter above shows exactly what your choices add.</p>
 
+    <h2>One script, four engines</h2>
+    <p>The break element is standard SSML, but each engine caps it differently — and one of the four in common use does not accept it at all. Checked against each vendor's documentation.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Engine</th><th>Break syntax</th><th>Maximum</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><b>ElevenLabs</b> — Multilingual v2, Flash v2, Flash v2.5</td><td><code>&lt;break time="0.5s" /&gt;</code></td><td>3 seconds</td><td>Works in the web app and in the API</td></tr>
+          <tr><td><b>ElevenLabs</b> — Eleven v3, v4</td><td>No SSML — <code>[pause]</code></td><td>—</td><td>A break tag here is read out loud</td></tr>
+          <tr><td><b>Amazon Polly</b></td><td><code>&lt;break time="3s"/&gt;</code> or <code>strength="strong"</code></td><td>10 seconds</td><td>A tag next to a comma or period lengthens the pause that was already there</td></tr>
+          <tr><td><b>Google Cloud TTS</b></td><td><code>&lt;break time="3s"/&gt;</code> or <code>strength="x-strong"</code></td><td>No maximum stated</td><td>SSML characters count toward your input limit and bill</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The practical consequence: the same six-second break a Polly script asks for is still valid markup in ElevenLabs and simply will not happen — the model caps it at three seconds, or the tag is ignored. Write the pause for the engine that will read it, and keep your master script free of tags until you know which model you are generating on.</p>
+    <p>The <code>strength</code> attribute is the other half of the story. Polly and Google accept <b>weak</b>, <b>medium</b>, <b>strong</b> and <b>x-strong</b>, which map to a comma, a sentence and a paragraph rather than a number of seconds; ElevenLabs only reads <code>time</code>. If your script has to survive a move between vendors, a strength value is safer than a duration, because it means the same thing everywhere it is accepted.</p>
+
+    <h2>Five ways a break tag silently fails</h2>
+    <ol class="steps">
+      <li><b>Milliseconds where seconds are expected.</b> <code>time="500ms"</code> is not the ElevenLabs form — write <code>0.5s</code>. Polly and Google accept both units.</li>
+      <li><b>Pasted into a model without SSML.</b> On Eleven v3 and v4 the tag becomes spoken text. Switch the output format above to audio tags.</li>
+      <li><b>A tag in the first characters of the script.</b> Breaks at the very start of a generation are often swallowed, which looks like broken syntax.</li>
+      <li><b>A tag inside a phrase.</b> Between a number and its unit, or in the middle of a brand name, it splits something the model was going to read as one: “six … dollars”.</li>
+      <li><b>Too many of them.</b> ElevenLabs documents that excessive breaks in one generation can speed the speech up or add noise. The tag worked; the delivery degraded.</li>
+    </ol>
+
     <h2>Frequently asked</h2>
     <div class="faq">
       <details><summary>Does ElevenLabs support SSML break tags?</summary><p>Yes on Multilingual v2, Flash v2 and Flash v2.5, up to 3 seconds. No on Eleven v3 and v4 — use audio tags there.</p></details>
       <details><summary>What is the correct syntax?</summary><p>A self-closing break with seconds: <code>&lt;break time="0.5s" /&gt;</code>. Not milliseconds.</p></details>
       <details><summary>Why does adding breaks make it worse?</summary><p>Too many tags in one generation can make the speech speed up or add noise. Two or three per minute is the safe range.</p></details>
       <details><summary>Do break tags work in other TTS services?</summary><p>They are standard SSML, so Amazon Polly, Google Cloud TTS and Azure accept the same element — but the maximum duration differs, so check the vendor limit.</p></details>
+      <details><summary>Does Amazon Polly cap a break at ten seconds?</summary><p>Yes — 10 seconds or 10000 milliseconds, in every voice type. Polly also accepts a <code>strength</code> attribute if you would rather describe the pause than count it.</p></details>
+      <details><summary>Can I write <code>strength="strong"</code> instead of a number?</summary><p>On Polly and Google Cloud TTS, yes: weak, medium, strong and x-strong map to a comma, a sentence and a paragraph. ElevenLabs only reads a time value, so a strength attribute there is ignored.</p></details>
+      <details><summary>Do the tags themselves add to what I pay?</summary><p>In ElevenLabs they are submitted characters like any other. In Google Cloud TTS the SSML counts toward the input character limit too. A tag every few paragraphs is noise; a tag after every sentence is a line item.</p></details>
     </div>
 
     <div class="related">
