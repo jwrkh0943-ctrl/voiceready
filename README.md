@@ -1,7 +1,7 @@
 # VoiceReady — TTS Script Doctor
 
 Free, static, client-side script checker for AI voiceovers.
-**Live:** https://jwrkh0943-ctrl.github.io/voiceready/
+**Live:** https://rulecalc.io/voiceready/
 
 Paste a script and it finds the things text-to-speech reads badly (numbers with units,
 acronyms, camel-case brand names, sentences over 25 words, punctuation that gets spoken,
